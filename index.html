@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dəqiq Başdan Vuran SNS Paneli</title>
+  <title>Pro Headshot SNS — Free Fire & PUBG</title>
   <style>
     :root {
-      --bg: #050b14;
-      --card: #0c1829;
-      --card-2: #162032;
-      --text: #ffffff;
+      --bg: #060b16;
+      --card: #0d172a;
+      --card-2: #15223d;
+      --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
       --border: #1e293b;
-      --fire-bg: #047857;
+      --green: #059669;
     }
 
     * {
@@ -23,38 +23,63 @@
     }
 
     body {
-      background-color: var(--bg);
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #101e3a, var(--bg));
       color: var(--text);
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 20px;
+      padding: 18px;
     }
 
     .panel {
-      background-color: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
       width: 100%;
       max-width: 540px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
     }
 
     h1 {
-      font-size: 22px;
       margin: 0 0 6px;
+      font-size: 22px;
       text-align: center;
       color: #60a5fa;
     }
 
-    .subtitle {
+    .sub {
+      margin: 0 0 22px;
+      text-align: center;
       font-size: 13px;
       color: var(--muted);
-      text-align: center;
-      margin: 0 0 22px;
+    }
+
+    .game-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 11px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: #3b82f6;
     }
 
     .group {
@@ -74,7 +99,7 @@
       padding: 13px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background-color: var(--card-2);
+      background: var(--card-2);
       color: #ffffff;
       font-size: 15px;
       outline: none;
@@ -84,53 +109,53 @@
       border-color: var(--accent);
     }
 
-    button {
+    .main-btn {
       width: 100%;
       padding: 15px;
       border: none;
       border-radius: 10px;
-      background-color: var(--accent);
+      background: var(--accent);
       color: #ffffff;
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
-      transition: background-color 0.2s ease;
+      transition: 0.2s;
     }
 
-    button:hover {
-      background-color: var(--accent-hover);
+    .main-btn:hover {
+      background: var(--accent-hover);
     }
 
     .results {
-      margin-top: 24px;
-      display: none;
+      margin-top: 22px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
-      padding-top: 20px;
+      display: none;
     }
 
-    .device-banner {
-      background-color: rgba(37, 99, 235, 0.14);
+    .info-bar {
+      background: rgba(37, 99, 235, 0.15);
       border: 1px solid rgba(96, 165, 250, 0.35);
       color: #93c5fd;
-      padding: 10px 14px;
+      text-align: center;
+      padding: 10px 12px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
-      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .section {
       margin-bottom: 20px;
     }
 
-    .game-section {
-      margin-bottom: 22px;
-    }
-
-    .game-title {
-      font-size: 17px;
+    .section-title {
+      font-size: 16px;
       font-weight: 700;
       color: #38bdf8;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
       padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
     }
 
     .grid {
@@ -139,50 +164,56 @@
       gap: 10px;
     }
 
-    .stat-box {
-      background-color: var(--card-2);
-      padding: 12px;
-      border-radius: 10px;
+    .stat {
+      background: var(--card-2);
       border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
     }
 
-    .stat-label {
+    .stat-name {
       font-size: 12px;
       color: var(--muted);
     }
 
-    .stat-value {
+    .stat-val {
       font-size: 20px;
-      font-weight: 700;
-      color: #f8fafc;
-      margin-top: 4px;
-    }
-
-    .fire-btn {
-      grid-column: span 2;
-      background-color: var(--fire-bg);
-      text-align: center;
-      padding: 13px;
-      border-radius: 10px;
-    }
-
-    .fire-label {
-      font-size: 12px;
-      color: #a7f3d0;
-    }
-
-    .fire-value {
-      font-size: 21px;
       font-weight: 700;
       color: #ffffff;
       margin-top: 3px;
+    }
+
+    .fire-box {
+      grid-column: span 2;
+      background: var(--green);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .fire-name {
+      font-size: 12px;
+      color: #d1fae5;
+    }
+
+    .fire-val {
+      font-size: 21px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 2px;
     }
   </style>
 </head>
 <body>
   <div class="panel">
-    <h1>Dəqiq Başdan Vuran SNS</h1>
-    <p class="subtitle">Yaxın, orta və uzaq məsafə — bütün silahlar üçün balanslı ayar</p>
+    <h1>Pro Headshot SNS Paneli</h1>
+    <p class="sub">Bütün silahlar və bütün məsafələr üçün tək, dəqiq ayar</p>
+
+    <div class="game-tabs">
+      <button type="button" class="tab-btn active" onclick="setMode('both', this)">FF + PUBG</button>
+      <button type="button" class="tab-btn" onclick="setMode('ff', this)">Yalnız Free Fire</button>
+      <button type="button" class="tab-btn" onclick="setMode('pubg', this)">Yalnız PUBG</button>
+    </div>
 
     <div class="group">
       <label for="device">Telefon modelini yaz</label>
@@ -194,83 +225,98 @@
       />
     </div>
 
-    <button type="button" onclick="generateSettings()">Dəqiq Ayarı Göstər</button>
+    <button type="button" class="main-btn" onclick="generateSettings()">Dəqiq Ayarı Göstər</button>
 
     <div class="results" id="results">
-      <div class="device-banner" id="deviceBanner"></div>
+      <div class="info-bar" id="infoBar"></div>
 
-      <div class="game-section">
-        <div class="game-title">Free Fire — Tam Başdan Vurma Ayarı</div>
-        <div class="grid" id="ff-stats"></div>
+      <div class="section" id="ffSection">
+        <div class="section-title">Free Fire — Bütün Silahlar Üçün Dəqiq Ayar</div>
+        <div class="grid" id="ffGrid"></div>
       </div>
 
-      <div class="game-section">
-        <div class="game-title">PUBG Mobile — Tam Başdan Vurma Ayarı</div>
-        <div class="grid" id="pubg-stats"></div>
+      <div class="section" id="pubgSection">
+        <div class="section-title">PUBG Mobile — Bütün Silahlar Üçün Dəqiq Ayar</div>
+        <div class="grid" id="pubgGrid"></div>
       </div>
     </div>
   </div>
 
   <script>
+    let currentMode = "both";
+
+    function setMode(mode, btn) {
+      currentMode = mode;
+      document.querySelectorAll(".tab-btn").forEach((el) => el.classList.remove("active"));
+      btn.classList.add("active");
+      if (document.getElementById("results").style.display === "block") {
+        generateSettings();
+      }
+    }
+
     function clamp(val, min, max) {
       return Math.max(min, Math.min(max, Math.round(val)));
     }
 
-    function getDeviceSeed(str) {
-      const clean = (str || "Samsung A13").toLowerCase().trim();
-      let sum = 0;
+    function deviceCalibration(name) {
+      const clean = (name || "Samsung A13").toLowerCase().trim();
+      let hash = 0;
       for (let i = 0; i < clean.length; i++) {
-        sum += clean.charCodeAt(i) * (i + 1);
+        hash = (hash * 31 + clean.charCodeAt(i)) % 1000;
       }
-      // -4 ilə +4 arasında stabil fərq
-      return (sum % 9) - 4;
+      return (hash % 9) - 4; // -4 .. +4 arası dəqiq fərq
     }
 
     function generateSettings() {
-      const rawDevice = document.getElementById("device").value.trim();
-      const deviceName = rawDevice || "Samsung A13";
-      const mod = getDeviceSeed(deviceName);
+      const input = document.getElementById("device").value.trim();
+      const device = input || "Samsung A13";
+      const mod = deviceCalibration(device);
 
-      // Free Fire: sürətli ekran dönüşü + başa kilidlənən balanslı dəyərlər
-      const ffGeneral = clamp(190 + mod, 175, 200);
-      const ffRedDot = clamp(185 + mod, 165, 200);
-      const ff2x = clamp(178 + mod, 155, 200);
-      const ff4x = clamp(170 + mod, 145, 195);
-      const ffSniper = clamp(142 + mod * 2, 110, 185);
-      const ffFreeLook = clamp(158 + mod, 130, 195);
-      const ffFireSize = clamp(45 - Math.round(mod / 2), 38, 52);
+      // Free Fire dəyərləri (sürətli dönüş + dəqiq baş kilidi)
+      const ffGeneral = clamp(191 + mod, 180, 200);
+      const ffRedDot = clamp(186 + mod, 172, 200);
+      const ff2x = clamp(179 + mod, 165, 198);
+      const ff4x = clamp(172 + mod, 158, 194);
+      const ffSniper = clamp(144 + mod * 2, 120, 180);
+      const ffFree = clamp(160 + mod, 140, 190);
+      const ffFire = clamp(45 - Math.round(mod / 2), 39, 51);
 
-      // PUBG Mobile: çevik dönüş + sabit sprey/headshot əmsalları
-      const pubgTpp = clamp(185 + mod * 2, 155, 230);
-      const pubgRedDot = clamp(82 + mod, 65, 105);
-      const pubg3x = clamp(54 + mod, 40, 75);
-      const pubg6x = clamp(32 + mod, 22, 48);
-      const pubgGyro = clamp(365 + mod * 5, 290, 400);
-      const pubgAdsTpp = clamp(175 + mod * 2, 145, 215);
-      const pubgFireSize = clamp(46 - Math.round(mod / 2), 39, 54);
+      // PUBG Mobile dəyərləri (yaxın, orta və uzaq məsafə balanslı)
+      const pubgTpp = clamp(188 + mod * 2, 165, 225);
+      const pubgRed = clamp(84 + mod, 70, 102);
+      const pubg3x = clamp(55 + mod, 44, 70);
+      const pubg6x = clamp(33 + mod, 25, 45);
+      const pubgGyro = clamp(370 + mod * 4, 310, 400);
+      const pubgAds = clamp(178 + mod * 2, 155, 210);
+      const pubgFire = clamp(46 - Math.round(mod / 2), 40, 52);
 
-      document.getElementById("deviceBanner").textContent =
-        Cihaz: ${deviceName} — Bütün silahlar üçün hazır profil;
+      document.getElementById("infoBar").textContent =
+        ${device} — Bütün silahlar (SMG, AR, Shotgun, Snayper) üçün hazır profil;
 
-      document.getElementById("ff-stats").innerHTML = `
-        <div class="stat-box"><div class="stat-label">Ümumi (General)</div><div class="stat-value">${ffGeneral}</div></div>
-        <div class="stat-box"><div class="stat-label">Qırmızı Nöqtə</div><div class="stat-value">${ffRedDot}</div></div>
-        <div class="stat-box"><div class="stat-label">2x Dürbün</div><div class="stat-value">${ff2x}</div></div>
-        <div class="stat-box"><div class="stat-label">4x Dürbün</div><div class="stat-value">${ff4x}</div></div>
-        <div class="stat-box"><div class="stat-label">Snayper</div><div class="stat-value">${ffSniper}</div></div>
-        <div class="stat-box"><div class="stat-label">Sərbəst Baxış</div><div class="stat-value">${ffFreeLook}</div></div>
-        <div class="fire-btn"><div class="fire-label">Atəş Düyməsi Ölçüsü</div><div class="fire-value">${ffFireSize}%</div></div>
+      document.getElementById("ffGrid").innerHTML = `
+        <div class="stat"><div class="stat-name">Ümumi (General)</div><div class="stat-val">${ffGeneral}</div></div>
+        <div class="stat"><div class="stat-name">Qırmızı Nöqtə</div><div class="stat-val">${ffRedDot}</div></div>
+        <div class="stat"><div class="stat-name">2x Dürbün</div><div class="stat-val">${ff2x}</div></div>
+        <div class="stat"><div class="stat-name">4x Dürbün</div><div class="stat-val">${ff4x}</div></div>
+        <div class="stat"><div class="stat-name">Snayper</div><div class="stat-val">${ffSniper}</div></div>
+        <div class="stat"><div class="stat-name">Sərbəst Baxış</div><div class="stat-val">${ffFree}</div></div>
+        <div class="fire-box"><div class="fire-name">Atəş Düyməsi Ölçüsü</div><div class="fire-val">${ffFire}%</div></div>
       `;
 
-      document.getElementById("pubg-stats").innerHTML = `
-        <div class="stat-box"><div class="stat-label">Kamera TPP</div><div class="stat-value">${pubgTpp}%</div></div>
-        <div class="stat-box"><div class="stat-label">Qırmızı Nöqtə</div><div class="stat-value">${pubgRedDot}%</div></div>
-        <div class="stat-box"><div class="stat-label">3x Dürbün</div><div class="stat-value">${pubg3x}%</div></div>
-        <div class="stat-box"><div class="stat-label">6x Dürbün</div><div class="stat-value">${pubg6x}%</div></div>
-        <div class="stat-box"><div class="stat-label">Giroskop (Gyro)</div><div class="stat-value">${pubgGyro}%</div></div>
-        <div class="stat-box"><div class="stat-label">ADS TPP</div><div class="stat-value">${pubgAdsTpp}%</div></div>
-        <div class="fire-btn"><div class="fire-label">Atəş Düyməsi Ölçüsü</div><div class="fire-value">${pubgFireSize}%</div></div>
+      document.getElementById("pubgGrid").innerHTML = `
+        <div class="stat"><div class="stat-name">Kamera TPP</div><div class="stat-val">${pubgTpp}%</div></div>
+        <div class="stat"><div class="stat-name">Qırmızı Nöqtə</div><div class="stat-val">${pubgRed}%</div></div>
+        <div class="stat"><div class="stat-name">3x Dürbün</div><div class="stat-val">${pubg3x}%</div></div>
+        <div class="stat"><div class="stat-name">6x Dürbün</div><div class="stat-val">${pubg6x}%</div></div>
+        <div class="stat"><div class="stat-name">Giroskop (Gyro)</div><div class="stat-val">${pubgGyro}%</div></div>
+        <div class="stat"><div class="stat-name">ADS TPP</div><div class="stat-val">${pubgAds}%</div></div>
+        <div class="fire-box"><div class="fire-name">Atəş Düyməsi Ölçüsü</div><div class="fire-val">${pubgFire}%</div></div>
       `;
+
+      document.getElementById("ffSection").style.display =
+        currentMode === "both" || currentMode === "ff" ? "block" : "none";
+      document.getElementById("pubgSection").style.display =
+        currentMode === "both" || currentMode === "pubg" ? "block" : "none";
 
       document.getElementById("results").style.display = "block";
     }
