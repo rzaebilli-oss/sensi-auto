@@ -3,482 +3,340 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SensiPro Operator Paneli — FF + PUBG Kombo</title>
+  <title>Dəqiq Başdan Vuran SNS Generatoru</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Segoe UI, Arial, sans-serif;
+    :root {
+      --bg: #0b1020;
+      --card: #121a33;
+      --card-2: #182344;
+      --text: #f3f6ff;
+      --muted: #9fb0d9;
+      --accent: #3b82f6;
+      --accent-2: #22c55e;
+      --border: rgba(255,255,255,0.1);
     }
 
+    * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+
     body {
-      background-color: #0b1120;
-      color: #f8fafc;
-      padding: 20px;
+      margin: 0;
+      background: linear-gradient(135deg, #070b16, #111b38);
+      color: var(--text);
       min-height: 100vh;
+      padding: 20px;
     }
 
     .container {
-      max-width: 880px;
+      max-width: 780px;
       margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
     }
 
-    .header {
-      background-color: #111827;
-      border: 1px solid #1e293b;
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin-bottom: 14px;
-    }
-
-    .header h1 {
+    h1 {
+      margin: 0 0 8px;
       font-size: 24px;
       color: #ffffff;
     }
 
-    .badge {
-      display: inline-block;
-      background-color: #111827;
-      border: 1px solid #1e293b;
-      color: #10b981;
-      padding: 8px 14px;
-      border-radius: 8px;
+    p.sub {
+      margin: 0 0 22px;
+      color: var(--muted);
       font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 16px;
+      line-height: 1.5;
     }
 
-    .card {
-      background-color: #111827;
-      border: 1px solid #1e293b;
-      border-radius: 12px;
-      padding: 22px;
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
-    .tabs {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .tab-btn {
-      flex: 1;
-      padding: 14px;
-      border-radius: 10px;
-      border: 1px solid #1e293b;
-      background-color: #0f172a;
-      color: #94a3b8;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background-color: #2563eb;
-      color: #ffffff;
-      border-color: #2563eb;
-    }
-
-    .group {
-      margin-bottom: 16px;
-    }
-
-    .group label {
+    label {
       display: block;
-      margin-bottom: 8px;
-      color: #cbd5e1;
-      font-size: 14px;
-      font-weight: 500;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
 
-    .group input,
-    .group select {
+    input, select {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background-color: #0f172a;
-      color: #ffffff;
-      font-size: 15px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
     }
 
-    .tune-row {
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #2563eb;
+    }
+
+    .result-box {
+      margin-top: 22px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: none;
+    }
+
+    .result-header {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 14px;
     }
 
-    .tune-btn {
-      flex: 1;
-      padding: 10px;
+    .badge {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .sns-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      background: rgba(11, 16, 32, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .stat .name {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stat .val {
+      font-size: 22px;
+      font-weight: bold;
+      color: #60a5fa;
+      margin-top: 4px;
+    }
+
+    .tips {
+      background: rgba(11, 16, 32, 0.55);
+      border-left: 4px solid var(--accent-2);
+      padding: 12px 14px;
       border-radius: 8px;
-      border: 1px solid #334155;
-      background-color: #0f172a;
-      color: #e2e8f0;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tune-btn:hover {
-      border-color: #2563eb;
-    }
-
-    .submit-btn {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 10px;
-      background-color: #2563eb;
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .submit-btn:hover {
-      background-color: #1d4ed8;
-    }
-
-    .output-wrapper {
-      margin-top: 22px;
-      display: none;
-    }
-
-    .panel-box {
-      padding: 18px;
-      border-radius: 10px;
-      background-color: #0f172a;
-      border: 1px solid #334155;
-      white-space: pre-line;
-      line-height: 1.72;
-      font-size: 15px;
-      margin-bottom: 14px;
-    }
-
-    .dpi-box {
-      border-color: #059669;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #dbeafe;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="header">
-      <h1>SensiPro Operator Paneli</h1>
-    </div>
+    <h1>Başdan Vuran (Headshot) Dəqiq SNS Generatoru</h1>
+    <p class="sub">Telefon modelinə, barmaq sürətinə və oyun rejiminə görə balanslaşdırılmış həssaslıq və atəş düyməsi ölçüsü.</p>
 
-    <div class="badge" id="status-badge">Sistem Aktivdir • Rejim: Free Fire + PUBG Mobile Birgə Kombo</div>
-
-    <div class="card">
-      <div class="tabs">
-        <button type="button" class="tab-btn active" id="tab-both">Free Fire + PUBG (Birgə)</button>
-        <button type="button" class="tab-btn" id="tab-ff">Yalnız Free Fire</button>
-        <button type="button" class="tab-btn" id="tab-pubg">Yalnız PUBG Mobile</button>
-      </div>
-
-      <div class="group">
-        <label for="model-input">Telefon Modeli</label>
-        <input type="text" id="model-input" placeholder="Məsələn: Samsung A13, Redmi Note 12, iPhone 13, Poco X5..." />
-      </div>
-
-      <div class="group">
-        <label for="style-select">Kombo Profili</label>
-        <select id="style-select">
-          <option value="One-Tap">Agresiv Pro Kombo (Yaxın + Orta + Uzaq Baş / Sürüşkən Ekran)</option>
-          <option value="Normal">Kəskin Balanslı Kombo (Baş Kilidi + Təpmə Nəzarəti)</option>
+    <div class="grid">
+      <div>
+        <label for="game">Oyun seç</label>
+        <select id="game">
+          <option value="ff">Free Fire</option>
+          <option value="pubg">PUBG Mobile</option>
         </select>
       </div>
 
-      <div class="tune-row">
-        <button type="button" class="tune-btn" id="tune-down">- Daha Sabit / Az Sıçrayış</button>
-        <button type="button" class="tune-btn" id="tune-reset">Standart Pro (0)</button>
-        <button type="button" class="tune-btn" id="tune-up">+ Daha Kəskin / Sürətli Baş</button>
+      <div>
+        <label for="device">Telefon modeli</label>
+        <input id="device" type="text" value="Samsung A13" placeholder="Məs: Samsung A13, Redmi Note 12..." />
       </div>
 
-      <button type="button" class="submit-btn" id="calc-btn">Kombo Həssaslıq və Ayrı DPI Yarat</button>
-
-      <div class="output-wrapper" id="output-wrapper">
-        <div class="panel-box" id="ff-box"></div>
-        <div class="panel-box" id="pubg-box"></div>
-        <div class="panel-box dpi-box" id="dpi-box"></div>
+      <div>
+        <label for="ram">RAM / Performans səviyyəsi</label>
+        <select id="ram">
+          <option value="low">4 GB RAM / Orta-Aşağı</option>
+          <option value="mid" selected>6 GB RAM / Orta</option>
+          <option value="high">8+ GB RAM / Yüksək</option>
+        </select>
       </div>
+
+      <div>
+        <label for="style">Başdan vurma üslubu</label>
+        <select id="style">
+          <option value="drag" selected>Yuxarı dartma (Drag / One-Tap)</option>
+          <option value="close">Yaxın məsafə (Close Rush)</option>
+          <option value="scope">Nişangahla dəqiq (Scope / Mid-Long)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="handSpeed">Barmaq sürəti</label>
+        <select id="handSpeed">
+          <option value="slow">Sakit / Nəzarətli</option>
+          <option value="normal" selected>Orta sürət</option>
+          <option value="fast">Çox sürətli</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="dpi">Ekran DPI (əgər istifadə edirsənsə)</label>
+        <select id="dpi">
+          <option value="default" selected>Standart DPI</option>
+          <option value="medium">Orta DPI (+60 / +100)</option>
+          <option value="high">Yüksək DPI (+150+)</option>
+        </select>
+      </div>
+    </div>
+
+    <button onclick="generateSNS()">Dəqiq SNS Ayarlarını Hesabla</button>
+
+    <div class="result-box" id="resultBox">
+      <div class="result-header">
+        <strong id="resultTitle">Nəticə</strong>
+        <span class="badge" id="fireBtnBadge">Atəş Düyməsi: --%</span>
+      </div>
+
+      <div class="sns-grid" id="snsGrid"></div>
+
+      <div class="tips" id="tipsBox"></div>
     </div>
   </div>
 
   <script>
-    var viewMode = "BOTH";
-    var manualOffset = 0;
-
-    function getDeviceSeed(text) {
-      var clean = text.toLowerCase().replace(/\s+/g, " ").trim();
-      var total = 0;
-      var i = 0;
-      for (i = 0; i < clean.length; i++) {
-        total = (total + clean.charCodeAt(i) * (i + 23)) % 100000;
-      }
-      return total;
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, Math.round(val)));
     }
 
-    function clampNum(val, minVal, maxVal) {
-      if (val < minVal) {
-        return minVal;
+    function hashDevice(str) {
+      let h = 0;
+      const clean = (str || "").trim().toLowerCase();
+      for (let i = 0; i < clean.length; i++) {
+        h = (h * 31 + clean.charCodeAt(i)) % 19;
       }
-      if (val > maxVal) {
-        return maxVal;
-      }
-      return Math.round(val);
+      return (h % 9) - 4; // -4 .. +4 arası mikro-kalibrasiya
     }
 
-    function parseDevice(rawName) {
-      var lower = rawName.toLowerCase();
-      var seed = getDeviceSeed(lower);
-      var brand = "Android Cihaz";
-      var tier = 0;
-      var tierLabel = "Orta Sinif (Sürüşkən Ekran Profili)";
+    function generateSNS() {
+      const game = document.getElementById("game").value;
+      const device = document.getElementById("device").value || "Standart Cihaz";
+      const ram = document.getElementById("ram").value;
+      const style = document.getElementById("style").value;
+      const speed = document.getElementById("handSpeed").value;
+      const dpi = document.getElementById("dpi").value;
 
-      if (lower.indexOf("iphone") !== -1 || lower.indexOf("ipad") !== -1) {
-        brand = "Apple (iOS)";
-        tier = 1;
-        tierLabel = "iOS Yüksək Toxunuş Həssaslığı";
-      } else if (lower.indexOf("samsung") !== -1 || lower.indexOf("galaxy") !== -1) {
-        brand = "Samsung Galaxy";
-      } else if (lower.indexOf("redmi") !== -1) {
-        brand = "Xiaomi Redmi";
-      } else if (lower.indexOf("poco") !== -1) {
-        brand = "Xiaomi POCO";
-      } else if (lower.indexOf("realme") !== -1) {
-        brand = "Realme";
-      } else if (lower.indexOf("tecno") !== -1) {
-        brand = "Tecno";
-      } else if (lower.indexOf("infinix") !== -1) {
-        brand = "Infinix";
-      } else if (lower.indexOf("huawei") !== -1 || lower.indexOf("honor") !== -1) {
-        brand = "Huawei / Honor";
-      }
+      const devOffset = hashDevice(device);
 
-      if (brand !== "Apple (iOS)") {
-        if (
-          lower.indexOf("pro") !== -1 ||
-          lower.indexOf("ultra") !== -1 ||
-          lower.indexOf("plus") !== -1 ||
-          lower.indexOf("gt") !== -1 ||
-          lower.indexOf("rog") !== -1 ||
-          lower.indexOf("s22") !== -1 ||
-          lower.indexOf("s23") !== -1 ||
-          lower.indexOf("s24") !== -1 ||
-          lower.indexOf("s25") !== -1 ||
-          lower.indexOf("f5") !== -1 ||
-          lower.indexOf("f6") !== -1 ||
-          lower.indexOf("x6") !== -1 ||
-          lower.indexOf("x7") !== -1
-        ) {
-          tier = 1;
-          tierLabel = "Flaqman / Oyunçu (Yüksək Hz Sürüşkən Ekran)";
-        } else if (
-          lower.indexOf("a0") !== -1 ||
-          lower.indexOf("a1") !== -1 ||
-          lower.indexOf("a2") !== -1 ||
-          lower.indexOf("c1") !== -1 ||
-          lower.indexOf("c2") !== -1 ||
-          lower.indexOf("c3") !== -1 ||
-          lower.indexOf("c5") !== -1 ||
-          lower.indexOf("hot") !== -1 ||
-          lower.indexOf("smart") !== -1 ||
-          lower.indexOf("pop") !== -1 ||
-          lower.indexOf("spark") !== -1 ||
-          lower.indexOf("9a") !== -1 ||
-          lower.indexOf("10a") !== -1 ||
-          lower.indexOf("12c") !== -1
-        ) {
-          tier = -1;
-          tierLabel = "Büdcə / Standart Ekran (Sürüşkənlik Gücləndirilmiş)";
-        }
-      }
+      let ramMod = ram === "low" ? 4 : ram === "mid" ? 1 : -3;
+      let speedMod = speed === "slow" ? 4 : speed === "normal" ? 0 : -4;
+      let dpiMod = dpi === "default" ? 2 : dpi === "medium" ? -2 : -6;
+      let styleMod = style === "drag" ? 4 : style === "close" ? 2 : -2;
 
-      return {
-        brand: brand,
-        tier: tier,
-        tierLabel: tierLabel,
-        seed: seed,
-        delta: (seed % 5) - 2
-      };
-    }
+      const totalMod = devOffset + ramMod + speedMod + dpiMod + styleMod;
 
-    function buildFreeFireCombo(rawModel, dev, isOneTap) {
-      var boost = (isOneTap ? 10 : 4) + manualOffset;
-      var genBase = dev.tier === -1 ? 198 : (dev.tier === 1 ? 190 : 195);
-      var redBase = dev.tier === -1 ? 195 : (dev.tier === 1 ? 185 : 191);
-      var s2xBase = dev.tier === -1 ? 190 : (dev.tier === 1 ? 178 : 185);
-      var s4xBase = dev.tier === -1 ? 184 : (dev.tier === 1 ? 170 : 178);
-      var snipBase = dev.tier === -1 ? 142 : (dev.tier === 1 ? 124 : 134);
-      var freeBase = dev.tier === -1 ? 166 : (dev.tier === 1 ? 152 : 160);
-      var btnBase = dev.tier === -1 ? 43 : (dev.tier === 1 ? 39 : 41);
+      let stats = [];
+      let fireSize = 44;
+      let tipText = "";
 
-      return (
-        "FREE FIRE KOMBO AYARLARI (YAXIN + ORTA + UZAQ BAŞ • DÜZƏLİŞ: " + (manualOffset >= 0 ? "+" + manualOffset : manualOffset) + ")\n" +
-        "Cihaz: " + rawModel + " (" + dev.brand + " • " + dev.tierLabel + ")\n\n" +
-        "Ümumi (General — Yaxın Sürüşkən Dönüş & Drag): " + clampNum(genBase + dev.delta + boost, 180, 200) + "\n" +
-        "Qırmızı Nöqtə (Red Dot — Yaxın/Orta Baş): " + clampNum(redBase + dev.delta + boost, 175, 200) + "\n" +
-        "2x Dürbün (Orta Məsafə Kəskin Drag): " + clampNum(s2xBase + dev.delta + (isOneTap ? 8 : 3) + manualOffset, 165, 200) + "\n" +
-        "4x Dürbün (Uzaq Məsafə Baş Kilidi): " + clampNum(s4xBase + dev.delta + (isOneTap ? 8 : 3) + manualOffset, 155, 200) + "\n" +
-        "Snayper Dürbünü (Uzaq Sürətli Nişan): " + clampNum(snipBase + dev.delta + (isOneTap ? 7 : 3) + manualOffset, 110, 180) + "\n" +
-        "Sərbəst Baxış (Free Look — Sürüşkənlik): " + clampNum(freeBase + dev.delta + manualOffset, 135, 200) + "\n" +
-        "Atəş Düyməsi (Fire Button — Qısa Yuxarı Çəkmə): " + clampNum(btnBase + ((dev.seed % 3) - 1) - Math.round(manualOffset / 2), 35, 48) + "%"
-      );
-    }
+      if (game === "ff") {
+        const general = clamp(188 + totalMod * 2, 140, 200);
+        const redDot = clamp(182 + totalMod * 2, 130, 200);
+        const x2 = clamp(174 + totalMod * 2, 120, 200);
+        const x4 = clamp(168 + totalMod * 2, 115, 200);
+        const sniper = clamp(135 + totalMod, 80, 190);
+        const freeLook = clamp(155 + totalMod, 90, 200);
 
-    function buildPubgCombo(rawModel, dev, isOneTap) {
-      var off = manualOffset * 2;
-      var camTppBase = dev.tier === -1 ? 178 : (dev.tier === 1 ? 215 : 196);
-      var camFppBase = dev.tier === -1 ? 162 : (dev.tier === 1 ? 195 : 178);
-      var adsTppBase = dev.tier === -1 ? 166 : (dev.tier === 1 ? 200 : 182);
-      var redDotBase = dev.tier === -1 ? 78 : (dev.tier === 1 ? 94 : 86);
-      var s3xBase = dev.tier === -1 ? 52 : (dev.tier === 1 ? 65 : 59);
-      var s6xBase = dev.tier === -1 ? 29 : (dev.tier === 1 ? 38 : 34);
-      var gyroTppBase = dev.tier === -1 ? 365 : (dev.tier === 1 ? 400 : 388);
-      var gyroRedBase = dev.tier === -1 ? 340 : (dev.tier === 1 ? 395 : 372);
-      var gyro3xBase = dev.tier === -1 ? 275 : (dev.tier === 1 ? 325 : 300);
-      var gyro6xBase = dev.tier === -1 ? 135 : (dev.tier === 1 ? 165 : 150);
-
-      return (
-        "PUBG MOBILE KOMBO AYARLARI (YAXIN + ORTA + UZAQ BAŞ • DÜZƏLİŞ: " + (manualOffset >= 0 ? "+" + manualOffset : manualOffset) + ")\n" +
-        "Cihaz: " + rawModel + " (" + dev.brand + " • " + dev.tierLabel + ")\n\n" +
-        "Kamera TPP (Yaxın Sürüşkən Dönüş): " + clampNum(camTppBase + dev.delta * 2 + (isOneTap ? 12 : 4) + off, 150, 260) + "%\n" +
-        "Kamera FPP (Yaxın Refleks): " + clampNum(camFppBase + dev.delta * 2 + (isOneTap ? 10 : 3) + off, 140, 240) + "%\n" +
-        "ADS TPP Dürbünsüz (Yaxın Baş Kilidi): " + clampNum(adsTppBase + dev.delta * 2 + (isOneTap ? 12 : 4) + off, 140, 250) + "%\n" +
-        "Qırmızı Nöqtə / Holographic (ADS — SMG & AR Baş): " + clampNum(redDotBase + dev.delta + (isOneTap ? 7 : 3) + manualOffset, 60, 120) + "%\n" +
-        "3x Dürbün (ADS — Orta Məsafə): " + clampNum(s3xBase + dev.delta + (isOneTap ? 6 : 2) + manualOffset, 40, 88) + "%\n" +
-        "6x Dürbün (ADS — Uzaq Məsafə): " + clampNum(s6xBase + ((dev.seed % 3) - 1) + (isOneTap ? 4 : 2) + manualOffset, 20, 56) + "%\n" +
-        "Gyroscope TPP (Yaxın Sürətli Nişan): " + clampNum(gyroTppBase + dev.delta * 3 + (isOneTap ? 12 : 4) + off, 310, 400) + "%\n" +
-        "Gyroscope Red Dot (Yaxın-Orta Baş): " + clampNum(gyroRedBase + dev.delta * 3 + (isOneTap ? 12 : 4) + off, 290, 400) + "%\n" +
-        "Gyroscope 3x (Orta Məsafə): " + clampNum(gyro3xBase + dev.delta * 2 + (isOneTap ? 10 : 3) + off, 230, 360) + "%\n" +
-        "Gyroscope 6x (Uzaq Məsafə): " + clampNum(gyro6xBase + dev.delta * 2 + (isOneTap ? 8 : 2) + off, 110, 200) + "%"
-      );
-    }
-
-    function buildStandaloneDpi(dev) {
-      if (dev.brand === "Apple (iOS)") {
-        return (
-          "DPI BÖLMƏSİ (AYRI — İSTƏYƏ BAĞLI)\n" +
-          "Cihaz: " + dev.brand + "\n" +
-          "DPI Dəyəri: iOS-da DPI yoxdur.\n" +
-          "Qeyd: İstəsəniz Ayarlar > Toxunma bölməsindən toxunuş sürətini Sürətli edin, istəməsəniz dəyişmədən yalnız yuxarıdakı həssaslıq ayarlarını işlədin."
+        fireSize = clamp(
+          (style === "drag" ? 42 : style === "close" ? 48 : 38) - Math.round(totalMod / 3),
+          34,
+          56
         );
-      }
 
-      var base = 525;
-      if (dev.tier === -1) {
-        base = 580;
-      } else if (dev.tier === 1) {
-        base = 475;
-      }
+        stats = [
+          { name: "Ümumi (General)", val: general },
+          { name: "Qırmızı Nöqtə (Red Dot)", val: redDot },
+          { name: "2x Nişangah", val: x2 },
+          { name: "4x Nişangah", val: x4 },
+          { name: "Snayper (AWM)", val: sniper },
+          { name: "Sərbəst Baxış", val: freeLook }
+        ];
 
-      var dpiValue = clampNum(base + ((dev.seed % 21) - 10) + manualOffset * 8, 410, 660);
-
-      return (
-        "DPI BÖLMƏSİ (AYRI — İSTƏYƏ BAĞLI)\n" +
-        "Cihaz: " + dev.brand + " (" + dev.tierLabel + ")\n" +
-        "DPI Kodu (Smallest Width): " + dpiValue + "\n" +
-        "Qeyd: Bu DPI dəyəri həssaslıq ayarlarından tam ayrıdır. İstəsəniz tətbiq edib ekranı daha da sürüşkən edə, istəməsəniz DPI vermədən yalnız həssaslıq ayarlarını tətbiq edə bilərsiniz."
-      );
-    }
-
-    function runComboCalculation(isSilent) {
-      var modelEl = document.getElementById("model-input");
-      var styleEl = document.getElementById("style-select");
-      var wrapEl = document.getElementById("output-wrapper");
-      var ffBox = document.getElementById("ff-box");
-      var pubgBox = document.getElementById("pubg-box");
-      var dpiBox = document.getElementById("dpi-box");
-
-      var rawModel = modelEl.value.trim();
-      var isOneTap = styleEl.value === "One-Tap";
-
-      if (!rawModel) {
-        if (!isSilent) {
-          wrapEl.style.display = "block";
-          ffBox.style.display = "block";
-          pubgBox.style.display = "none";
-          dpiBox.style.display = "none";
-          ffBox.textContent = "Zəhmət olmasa telefon modelini daxil edin.";
-        }
-        return;
-      }
-
-      var dev = parseDevice(rawModel);
-      wrapEl.style.display = "block";
-
-      if (viewMode === "BOTH") {
-        ffBox.style.display = "block";
-        pubgBox.style.display = "block";
-        ffBox.textContent = buildFreeFireCombo(rawModel, dev, isOneTap);
-        pubgBox.textContent = buildPubgCombo(rawModel, dev, isOneTap);
-      } else if (viewMode === "FF") {
-        ffBox.style.display = "block";
-        pubgBox.style.display = "none";
-        ffBox.textContent = buildFreeFireCombo(rawModel, dev, isOneTap);
+        tipText =
+          <b>${device}</b> üçün məsləhət: Başdan vurmaq üçün atəş düyməsini ekranın alt hissəsində saxla və yuxarıya doğru <b>J</b> hərfi formasında sürətli, amma çox uzatmadan dart. Əgər nişangah başın üstündən keçirsə, <b>Ümumi</b> və <b>Qırmızı Nöqtə</b>ni 3–5 vahid azalt; başa çatmırsa, 3–5 vahid artır.;
       } else {
-        ffBox.style.display = "none";
-        pubgBox.style.display = "block";
-        pubgBox.textContent = buildPubgCombo(rawModel, dev, isOneTap);
+        const tppNoScope = clamp(128 + totalMod * 2, 85, 185);
+        const redDotPubg = clamp(68 + totalMod * 2, 35, 115);
+        const x2Pubg = clamp(54 + totalMod, 25, 95);
+        const x3Pubg = clamp(42 + totalMod, 20, 80);
+        const x4Pubg = clamp(34 + totalMod, 15, 70);
+        const gyroRedDot = clamp(245 + totalMod * 4, 150, 380);
+
+        fireSize = clamp(
+          (style === "close" ? 50 : style === "drag" ? 44 : 40) - Math.round(totalMod / 3),
+          35,
+          58
+        );
+
+        stats = [
+          { name: "TPP Nişangahsız", val: tppNoScope },
+          { name: "Red Dot / Holo", val: redDotPubg },
+          { name: "2x Dürbün", val: x2Pubg },
+          { name: "3x Dürbün", val: x3Pubg },
+          { name: "4x Dürbün", val: x4Pubg },
+          { name: "Gyro (Red Dot)", val: gyroRedDot }
+        ];
+
+        tipText =
+          <b>${device}</b> üçün PUBG məsləhəti: Yaxın döyüşdə başa kilidlənmək üçün nişangahı əvvəlcədən çiyin-boyun səviyyəsində saxla və atəş açarkən sağ baş barmağı yüngül yuxarı hərəkət etdir. Geri təpmə (recoil) çox olarsa, dürbün həssaslığını 3–4 vahid aşağı sal.;
       }
 
-      dpiBox.style.display = "block";
-      dpiBox.textContent = buildStandaloneDpi(dev);
+      document.getElementById("resultTitle").textContent =
+        ${game === "ff" ? "Free Fire" : "PUBG Mobile"} — ${device};
+      document.getElementById("fireBtnBadge").textContent =
+        Atəş Düyməsi: ${fireSize}%;
+
+      const grid = document.getElementById("snsGrid");
+      grid.innerHTML = stats
+        .map(
+          (s) => `
+          <div class="stat">
+            <div class="name">${s.name}</div>
+            <div class="val">${s.val}</div>
+          </div>
+        `
+        )
+        .join("");
+
+      document.getElementById("tipsBox").innerHTML = tipText;
+      document.getElementById("resultBox").style.display = "block";
     }
-
-    function selectMode(mode) {
-      viewMode = mode;
-      var btnBoth = document.getElementById("tab-both");
-      var btnFf = document.getElementById("tab-ff");
-      var btnPubg = document.getElementById("tab-pubg");
-      var badge = document.getElementById("status-badge");
-
-      btnBoth.className = mode === "BOTH" ? "tab-btn active" : "tab-btn";
-      btnFf.className = mode === "FF" ? "tab-btn active" : "tab-btn";
-      btnPubg.className = mode === "PUBG" ? "tab-btn active" : "tab-btn";
-
-      if (mode === "BOTH") {
-        badge.textContent = "Sistem Aktivdir • Rejim: Free Fire + PUBG Mobile Birgə Kombo";
-      } else if (mode === "FF") {
-        badge.textContent = "Sistem Aktivdir • Rejim: Yalnız Free Fire";
-      } else {
-        badge.textContent = "Sistem Aktivdir • Rejim: Yalnız PUBG Mobile";
-      }
-
-      runComboCalculation(true);
-    }
-
-    window.onload = function () {
-      document.getElementById("tab-both").onclick = function () {
-        selectMode("BOTH");
-      };
-      document.getElementById("tab-ff").onclick = function () {
-        selectMode("FF");
-      };
-      document.getElementById("tab-pubg").onclick = function () {
-        selectMode("PUBG");
-      };
-      document.getElementById("calc-btn").onclick = function () {
-        runComboCalculation(false);
-      };
-      document.getElementById("style-select").onchange = function () {
-        runComboCalculation(true);
-      };
-      document.getElementById("tune-down").onclick = function () {
-        manualOffset = Math.max(-5, manualOffset - 1);
-        runComboCalculation(true);
-      };
-      document.getElementById("tune-reset").onclick = function () {
-        manualOffset = 0;
-        runComboCalculation(true);
-      };
-      document.getElementById("tune-up").onclick = function () {
-        manualOffset = Math.min(5, manualOffset + 1);
-        runComboCalculation(true);
-      };
-    };
   </script>
 </body>
 </html>
