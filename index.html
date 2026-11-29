@@ -230,27 +230,27 @@
 
       if (selectedGame === 'Free Fire') {
         output =
-          Oyun: Free Fire\n +
-          Cihaz: ${rawModel}\n +
-          Rejim: ${style}\n\n +
-          Ümumi (General): ${Math.min(200, rangeVal(seed + 1, 145, 190) + boost)}\n +
-          Qırmızı Nöqtə (Red Dot): ${Math.min(200, rangeVal(seed + 2, 135, 185) + boost)}\n +
-          2x Dürbün: ${Math.min(200, rangeVal(seed + 3, 120, 175) + boost)}\n +
-          4x Dürbün: ${Math.min(200, rangeVal(seed + 4, 115, 170) + boost)}\n +
-          Snayper Dürbünü: ${Math.min(200, rangeVal(seed + 5, 65, 120))}\n +
-          Sərbəst Baxış: ${Math.min(200, rangeVal(seed + 6, 90, 150))}\n +
-          Atəş Düyməsi: ${rangeVal(seed + 7, 42, 58)}%;
+          'Oyun: Free Fire\n' +
+          'Cihaz: ' + rawModel + '\n' +
+          'Rejim: ' + style + '\n\n' +
+          'Ümumi (General): ' + Math.min(200, rangeVal(seed + 1, 145, 190) + boost) + '\n' +
+          'Qırmızı Nöqtə (Red Dot): ' + Math.min(200, rangeVal(seed + 2, 135, 185) + boost) + '\n' +
+          '2x Dürbün: ' + Math.min(200, rangeVal(seed + 3, 120, 175) + boost) + '\n' +
+          '4x Dürbün: ' + Math.min(200, rangeVal(seed + 4, 115, 170) + boost) + '\n' +
+          'Snayper Dürbünü: ' + Math.min(200, rangeVal(seed + 5, 65, 120)) + '\n' +
+          'Sərbəst Baxış: ' + Math.min(200, rangeVal(seed + 6, 90, 150)) + '\n' +
+          'Atəş Düyməsi: ' + rangeVal(seed + 7, 42, 58) + '%';
       } else {
         output =
-          Oyun: PUBG Mobile\n +
-          Cihaz: ${rawModel}\n +
-          Rejim: ${style}\n\n +
-          Kamera (TPP): ${rangeVal(seed + 11, 95, 145) + (boost ? 8 : 0)}%\n +
-          ADS (TPP): ${rangeVal(seed + 12, 90, 140) + (boost ? 8 : 0)}%\n +
-          3x Dürbün: ${rangeVal(seed + 13, 35, 70)}%\n +
-          6x Dürbün: ${rangeVal(seed + 14, 18, 42)}%\n +
-          Gyroscope (TPP): ${rangeVal(seed + 15, 220, 380)}%\n +
-          Gyroscope (3x): ${rangeVal(seed + 16, 140, 260)}%;
+          'Oyun: PUBG Mobile\n' +
+          'Cihaz: ' + rawModel + '\n' +
+          'Rejim: ' + style + '\n\n' +
+          'Kamera (TPP): ' + (rangeVal(seed + 11, 95, 145) + (boost ? 8 : 0)) + '%\n' +
+          'ADS (TPP): ' + (rangeVal(seed + 12, 90, 140) + (boost ? 8 : 0)) + '%\n' +
+          '3x Dürbün: ' + rangeVal(seed + 13, 35, 70) + '%\n' +
+          '6x Dürbün: ' + rangeVal(seed + 14, 18, 42) + '%\n' +
+          'Gyroscope (TPP): ' + rangeVal(seed + 15, 220, 380) + '%\n' +
+          'Gyroscope (3x): ' + rangeVal(seed + 16, 140, 260) + '%';
       }
 
       box.style.display = 'block';
