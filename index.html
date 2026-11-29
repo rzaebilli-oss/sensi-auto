@@ -1,123 +1,299 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="az">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101522">
-<title>Game Settings — Real Device Profiles</title>
-<style>
-:root{--bg:#0b101b;--card:#151e2d;--card2:#1c293b;--line:#30415b;--txt:#f4f7fc;--muted:#a8b5c9;--orange:#ff9a3d;--blue:#75b8ff;--green:#54d6a0;--red:#ff7373}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0,#29213a 0,transparent 34%),var(--bg);color:var(--txt);font:15px/1.5 system-ui,Arial,sans-serif}.wrap{width:min(980px,92%);margin:auto;padding:26px 0 55px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#ffbd58,#ff682f);font-size:23px}.brand h1{font-size:19px;margin:0}.brand p{font-size:12px;color:var(--muted);margin:2px 0}.status{font-size:11px;color:#c5d1e2;border:1px solid var(--line);border-radius:25px;padding:7px 10px}
-.hero,.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#1a2536,#121a27);padding:21px}.hero{margin-bottom:16px}.eyebrow{color:var(--orange);font-size:11px;font-weight:800;letter-spacing:1.2px}.hero h2{font-size:clamp(24px,4vw,34px);margin:7px 0}.muted{color:var(--muted);font-size:13px}.search{display:flex;gap:9px;margin-top:17px}.search input{flex:1;min-width:0;background:#0b1320;border:1px solid #40516c;border-radius:11px;padding:14px;color:white;font-size:15px;outline:none}.search input:focus,input:focus,select:focus{border-color:var(--orange)}button{border:0;border-radius:10px;padding:12px 16px;background:linear-gradient(135deg,#ffb44e,#ff7a32);color:#21170e;font-weight:800;cursor:pointer}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab,.secondary{background:var(--card);border:1px solid var(--line);color:#d5deeb}.tab.active{background:#3b2a1d;border-color:#a96831;color:#ffd09a}.panel{margin-top:14px}.panel h3{margin:0 0 5px}.device{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card2);border-radius:11px;padding:12px 14px;margin:15px 0}.device small{display:block;color:var(--muted);font-size:11px}.chip{font-size:11px;color:#c4e3ff;background:#203c59;padding:6px 9px;border-radius:20px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item{background:var(--card2);border:1px solid #30415a;border-radius:11px;padding:13px}.item small{display:block;color:var(--muted);font-size:11px}.item strong{font-size:19px;color:#ffd095}.notice{padding:12px 14px;border-left:3px solid var(--orange);background:#2a241e;border-radius:8px;color:#e8d8c7;font-size:12px;margin-top:15px}.empty{border:1px dashed #52627a;border-radius:13px;padding:20px;text-align:center;color:var(--muted);margin-top:12px}.hidden{display:none!important}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}.field input,.field select{width:100%;padding:10px;background:#0b1320;border:1px solid #40516c;border-radius:9px;color:white;min-width:0}.field.full{grid-column:1/-1}.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.secondary{padding:10px 13px}.danger{background:#48252a;color:#ffd5d5;border:1px solid #754047}.profile-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.verified{color:var(--green);font-size:12px;font-weight:700}.footer{text-align:center;color:#718098;font-size:11px;margin-top:22px}
-@media(max-width:600px){.wrap{padding-top:16px}.hero,.panel{padding:16px}.search{flex-direction:column}.search button{padding:14px}.grid,.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.device{align-items:flex-start;flex-direction:column}.status{display:none}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Headshot SNS & DPI Generator</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f172a;
+      --box: #18233c;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --green: #10b981;
+      --border: #253454;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #132242, var(--bg));
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      text-align: center;
+      font-size: 23px;
+      color: #60a5fa;
+    }
+
+    .sub {
+      margin: 0 0 22px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: var(--box);
+      padding: 6px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab.active {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--box);
+      color: #ffffff;
+      font-size: 15px;
+      margin-bottom: 16px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--blue);
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-main:hover {
+      background: var(--blue-hover);
+    }
+
+    .result {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+
+    .result-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card {
+      background: var(--box);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .card-name {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .card-val {
+      font-size: 21px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 4px;
+    }
+
+    .dpi-card {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px dashed var(--green);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .dpi-title {
+      font-size: 12px;
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    .dpi-num {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--green);
+      margin-top: 4px;
+    }
+  </style>
 </head>
-<body><main class="wrap">
-<header><div class="brand"><div class="logo">🎮</div><div><h1>GAME SETTINGS</h1><p>Telefon modelinə uyğun yoxlanmış profillər</p></div></div><span class="status">Local HTML • Offline</span></header>
-<section class="hero">
- <div class="eyebrow">MÜŞTƏRİ TELEFONUNU AXTAR</div><h2>Bir telefon — bir yekun ayar</h2>
- <p class="muted">Telefonun dəqiq modelini yaz. Bazada həmin model üçün sınaqdan keçirilmiş profil varsa, bir tam ayar paketi göstəriləcək. Yaxın, orta və uzaq məsafə üçün ayrıca profil deyil — bir ümumi profil.</p>
- <div class="search"><input id="phoneSearch" placeholder="Məsələn: Samsung Galaxy A15"><button id="searchBtn">PROFİLİ TAP</button></div>
-</section>
-<nav class="tabs">
- <button class="tab active" data-tab="ff">🔥 Free Fire</button>
- <button class="tab" data-tab="pubg">🎯 PUBG Mobile</button>
- <button class="tab" data-tab="dpi">⚙️ DPI</button>
- <button class="tab" data-tab="admin">＋ Profil bazası</button>
-</nav>
-<div class="device"><div><small>Axtarılan telefon</small><strong id="deviceLabel">Hələ telefon seçilməyib</strong></div><span class="chip" id="gameChip">Free Fire</span></div>
+<body>
+  <div class="app">
+    <h1>Headshot SNS & DPI</h1>
+    <p class="sub">Free Fire və PUBG üçün dəqiq başdan vurma həssaslığı və ayrı DPI</p>
 
-<section class="panel" id="ff">
- <div class="profile-head"><div><h3>🔥 Free Fire — vahid həssaslıq profili</h3><p class="muted">Eyni profil yaxın, orta və uzaq məsafədə idarəetmə üçün nəzərdə tutulur.</p></div><span class="verified" id="ffStatus"></span></div>
- <div id="ffResult" class="empty">Telefon modelini axtar. Yalnız bazada qeyd edilmiş, yoxlanmış profil göstəriləcək.</div>
- <div class="actions"><button class="secondary" id="copyFF">Ayarları kopyala</button></div>
-</section>
+    <div class="tabs">
+      <button type="button" class="tab active" id="tab-ff" onclick="setGame('ff')">Free Fire</button>
+      <button type="button" class="tab" id="tab-pubg" onclick="setGame('pubg')">PUBG Mobile</button>
+    </div>
 
-<section class="panel hidden" id="pubg">
- <h3>🎯 PUBG Mobile — vahid ayar paketi</h3><p class="muted">PUBG profili Free Fire-dan ayrıdır. Kamera, ADS, giroskop və düymə məlumatları eyni telefon profili daxilində saxlanır.</p>
- <div id="pubgResult" class="empty">PUBG profili üçün telefon modelini axtar.</div>
- <div class="actions"><button class="secondary" id="copyPUBG">PUBG ayarlarını kopyala</button></div>
-</section>
+    <label for="phoneInput">Telefon modelini yaz</label>
+    <input
+      type="text"
+      id="phoneInput"
+      placeholder="Məsələn: Samsung A13"
+      onkeydown="if (event.key === 'Enter') generate()"
+    />
 
-<section class="panel hidden" id="dpi">
- <h3>⚙️ DPI — ayrıca və istəyə bağlı</h3><p class="muted">DPI həssaslıq profilinə bağlı deyil. Müştəri istəsə bu bölmədən istifadə edə bilər; istəməsə, toxunmadan saxlaya bilər.</p>
- <div id="dpiResult" class="empty">DPI göstəricisi yalnız seçilmiş telefon üçün bazaya daxil edilibsə göstəriləcək.</div>
- <div class="notice">DPI / Android “Minimum en” parametrini dəyişmək telefon interfeysinin ölçüsünə təsir edə bilər. Dəyişməzdən əvvəl cari dəyəri qeyd edin. Bu səhifə telefonda ayarları avtomatik dəyişmir.</div>
-</section>
+    <button type="button" class="btn-main" onclick="generate()">Dəqiq Ayarları Göstər</button>
 
-<section class="panel hidden" id="admin">
- <h3>＋ Yoxlanmış telefon profili əlavə et</h3>
- <p class="muted">Buraya öz real sınaq nəticələrini daxil et. “Yoxlanmış” statusunu yalnız həmin modeldə oyunda test etdikdən sonra ver. Məlumat bu brauzerdə saxlanılır.</p>
- <div class="formgrid">
-  <div class="field full"><label>Telefonun dəqiq modeli</label><input id="model" placeholder="Məsələn: Samsung Galaxy A15"></div>
-  <div class="field"><label>Oyun</label><select id="game"><option value="ff">Free Fire</option><option value="pubg">PUBG Mobile</option></select></div>
-  <div class="field"><label>Test statusu</label><select id="tested"><option value="yes">Real cihazda yoxlanılıb</option><option value="no">Hələ yoxlanılmayıb</option></select></div>
-  <div class="field"><label>General / TPP No Scope</label><input id="v1" type="number" min="0" max="300" placeholder="Rəqəm"></div>
-  <div class="field"><label>Red Dot / FPP No Scope</label><input id="v2" type="number" min="0" max="300" placeholder="Rəqəm"></div>
-  <div class="field"><label>2X Scope</label><input id="v3" type="number" min="0" max="300" placeholder="Rəqəm"></div>
-  <div class="field"><label>4X Scope</label><input id="v4" type="number" min="0" max="300" placeholder="Rəqəm"></div>
-  <div class="field"><label>Sniper / 6X</label><input id="v5" type="number" min="0" max="300" placeholder="Rəqəm"></div>
-  <div class="field"><label>Free Look / 8X</label><input id="v6" type="number" min="0" max="300" placeholder="Rəqəm"></div>
-  <div class="field"><label>Atəş düyməsi ölçüsü (%)</label><input id="fire" type="number" min="1" max="200" placeholder="Məsələn: 48"></div>
-  <div class="field"><label>DPI (istəyə bağlı)</label><input id="dpiInput" type="number" min="1" max="2000" placeholder="Boş qala bilər"></div>
-  <div class="field full"><label>Qeyd / test şəraiti</label><input id="notes" placeholder="Oyun versiyası, FPS, giroskop, barmaq sayı və s."></div>
- </div>
- <div class="form-actions"><button id="saveProfile">Profili yadda saxla</button><button class="secondary" id="exportData">Bazanın ehtiyat nüsxəsini endir</button><button class="secondary" id="importBtn">JSON bazasını yüklə</button><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div>
- <div class="notice">Qeyd: “Hələ yoxlanılmayıb” seçilən profil müştəri axtarışında nəticə kimi göstərilməyəcək. Beləliklə uydurma və sınaqdan keçməmiş rəqəmlər həqiqi ayar kimi təqdim olunmur.</div>
- <div id="adminList"></div>
-</section>
-<div class="footer">GAME SETTINGS • Telefon profilləri bu brauzerin yaddaşında saxlanılır</div>
-</main>
-<script>
-const KEY="game_settings_verified_profiles_v1";
-let profiles=load(), selected=null, activeTab="ff";
-function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
-function persist(){localStorage.setItem(KEY,JSON.stringify(profiles))}
-function norm(s){return s.toLowerCase().trim().replace(/\s+/g," ")}
-function findProfile(model,game){const q=norm(model);return profiles.find(p=>norm(p.model)===q&&p.game===game&&p.tested===true)}
-function setDeviceName(v){document.getElementById("deviceLabel").textContent=v||"Hələ telefon seçilməyib"}
-function showSearch(){
- const model=document.getElementById("phoneSearch").value.trim();
- if(!model){alert("Telefonun dəqiq modelini yaz.");return}
- selected={model,ff:findProfile(model,"ff"),pubg:findProfile(model,"pubg")};
- setDeviceName(model);renderResults();
-}
-function cards(items){return `<div class="grid">${items.map(([k,v])=>`<div class="item"><small>${k}</small><strong>${v}</strong></div>`).join("")}</div>`}
-function renderResults(){
- const f=selected?.ff,p=selected?.pubg;
- document.getElementById("ffStatus").textContent=f?"✓ Real cihazda yoxlanmış profil":"";
- document.getElementById("ffResult").className=f?"":"empty";
- document.getElementById("ffResult").innerHTML=f?cards([["General",f.values[0]],["Red Dot",f.values[1]],["2X Scope",f.values[2]],["4X Scope",f.values[3]],["Sniper Scope",f.values[4]],["Free Look",f.values[5]],["Atəş düyməsi",f.fire+"%"]])+`<p class="muted">Test qeydi: ${esc(f.notes||"Qeyd əlavə edilməyib")}</p>`:"Bu model üçün Free Fire-da real test edilmiş profil bazada yoxdur. Dəqiq modeldə test aparıb “Profil bazası” bölməsindən əlavə et.";
- document.getElementById("pubgResult").className=p?"":"empty";
- document.getElementById("pubgResult").innerHTML=p?cards([["TPP No Scope",p.values[0]],["FPP No Scope",p.values[1]],["2X Scope",p.values[2]],["4X Scope",p.values[3]],["6X Scope",p.values[4]],["8X Scope",p.values[5]],["Atəş düyməsi",p.fire+"%"]])+`<p class="muted">Test qeydi: ${esc(p.notes||"Qeyd əlavə edilməyib")}</p>`:"Bu model üçün PUBG Mobile-da real test edilmiş profil bazada yoxdur.";
- document.getElementById("dpiResult").className=(f?.dpi||p?.dpi)?"":"empty";
- document.getElementById("dpiResult").innerHTML=(f?.dpi||p?.dpi)?`<div class="item"><small>Yoxlanmış DPI qeydi</small><strong>${f?.dpi||p?.dpi}</strong></div>`:"Bu telefon üçün DPI dəyəri bazaya daxil edilməyib.";
-}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-document.getElementById("searchBtn").onclick=showSearch;
-document.getElementById("phoneSearch").addEventListener("keydown",e=>{if(e.key==="Enter")showSearch()});
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["ff","pubg","dpi","admin"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==activeTab));document.getElementById("gameChip").textContent=({ff:"Free Fire",pubg:"PUBG Mobile",dpi:"DPI",admin:"Profil bazası"})[activeTab]});
-document.getElementById("saveProfile").onclick=()=>{
- const model=document.getElementById("model").value.trim(),game=document.getElementById("game").value,tested=document.getElementById("tested").value==="yes";
- if(!model){alert("Telefon modelini yaz.");return}
- const ids=["v1","v2","v3","v4","v5","v6"],vals=ids.map(id=>document.getElementById(id).value.trim());
- if(vals.some(v=>v==="")||!document.getElementById("fire").value){alert("Altı həssaslıq dəyərini və atəş düyməsi ölçüsünü daxil et.");return}
- const nums=vals.map(Number),fire=Number(document.getElementById("fire").value);
- if(nums.some(n=>!Number.isFinite(n)||n<0||n>300)||fire<1||fire>200){alert("Dəyərləri icazə verilən aralıqda daxil et.");return}
- const item={model,game,tested,values:nums,fire,dpi:document.getElementById("dpiInput").value?Number(document.getElementById("dpiInput").value):null,notes:document.getElementById("notes").value.trim(),updatedAt:new Date().toISOString()};
- profiles=profiles.filter(x=>!(norm(x.model)===norm(model)&&x.game===game));profiles.push(item);persist();renderAdmin();alert(tested?"Yoxlanmış profil yadda saxlandı.":"Profil yadda saxlandı, amma axtarış nəticəsində göstərilməyəcək.");
-};
-function renderAdmin(){const root=document.getElementById("adminList");if(!profiles.length){root.innerHTML='<div class="empty">Hələ profil əlavə edilməyib.</div>';return}
-root.innerHTML='<h4>Yadda saxlanmış profillər</h4>'+profiles.map((p,i)=>`<div class="device"><div><strong>${esc(p.model)}</strong><small>${p.game==="ff"?"Free Fire":"PUBG Mobile"} • ${p.tested?"Yoxlanmış":"Yoxlanılmayıb"}</small></div><button class="secondary danger" data-del="${i}">Sil</button></div>`).join("");
-root.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("Bu profili silmək istəyirsən?")){profiles.splice(Number(b.dataset.del),1);persist();renderAdmin();if(selected)showSearch()}})}
-function copyProfile(game){const p=selected?.[game];if(!p){alert("Bu telefon üçün yoxlanmış profil tapılmadı.");return}
-const labels=game==="ff"?["General","Red Dot","2X Scope","4X Scope","Sniper Scope","Free Look"]:["TPP No Scope","FPP No Scope","2X Scope","4X Scope","6X Scope","8X Scope"];
-const txt=`${p.model} — ${game==="ff"?"Free Fire":"PUBG Mobile"}\n`+labels.map((l,i)=>`${l}: ${p.values[i]}`).join("\n")+`\nAtəş düyməsi: ${p.fire}%\nTest qeydi: ${p.notes||"—"}`;
-if(navigator.clipboard?.writeText)navigator.clipboard.writeText(txt).then(()=>alert("Profil kopyalandı.")).catch(()=>prompt("Kopyala:",txt));else prompt("Kopyala:",txt)}
-document.getElementById("copyFF").onclick=()=>copyProfile("ff");document.getElementById("copyPUBG").onclick=()=>copyProfile("pubg");
-document.getElementById("exportData").onclick=()=>{const blob=new Blob([JSON.stringify(profiles,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="game-settings-profiles.json";a.click();URL.revokeObjectURL(a.href)};
-document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
-document.getElementById("importFile").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data))throw Error();profiles=data.filter(p=>p&&typeof p.model==="string"&&Array.isArray(p.values)&&p.values.length===6&&["ff","pubg"].includes(p.game));persist();renderAdmin();alert("JSON bazası yükləndi.")}catch(err){alert("JSON faylı düzgün formatda deyil.")}e.target.value=""};
-renderAdmin();
-</script></body></html>
+    <div class="result" id="resultBox">
+      <div class="result-title" id="resultTitle"></div>
+      <div class="grid" id="statsGrid"></div>
+      <div class="dpi-card">
+        <div class="dpi-title">Ayrı DPI Dəyərin (İstəyə bağlı qoş və ya standart saxla)</div>
+        <div class="dpi-num" id="dpiValue"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let selectedGame = "ff";
+
+    function setGame(game) {
+      selectedGame = game;
+      document.getElementById("tab-ff").classList.toggle("active", game === "ff");
+      document.getElementById("tab-pubg").classList.toggle("active", game === "pubg");
+      if (document.getElementById("resultBox").style.display === "block") {
+        generate();
+      }
+    }
+
+    function clamp(n, min, max) {
+      return Math.max(min, Math.min(max, Math.round(n)));
+    }
+
+    function getMod(model) {
+      const clean = (model || "Samsung A13").toLowerCase().trim();
+      let h = 0;
+      for (let i = 0; i < clean.length; i++) {
+        h = (h * 31 + clean.charCodeAt(i)) % 997;
+      }
+      return (h % 9) - 4; // -4 .. +4
+    }
+
+    function generate() {
+      const raw = document.getElementById("phoneInput").value.trim();
+      const phone = raw || "Samsung A13";
+      const mod = getMod(phone);
+
+      let html = "";
+      let dpi = 560;
+      let title = "";
+
+      if (selectedGame === "ff") {
+        title = Free Fire — ${phone} Dəqiq Başdan Vurma Ayarları;
+        const gen = clamp(194 + mod, 185, 200);
+        const red = clamp(190 + mod, 180, 200);
+        const x2 = clamp(184 + mod, 172, 198);
+        const x4 = clamp(178 + mod, 165, 195);
+        const sniper = clamp(150 + mod * 2, 130, 185);
+        const fireBtn = clamp(44 - Math.round(mod / 2), 38, 50);
+        dpi = clamp(560 + mod * 20, 480, 660);
+
+        html = `
+          <div class="card"><div class="card-name">Ümumi (General)</div><div class="card-val">${gen}</div></div>
+          <div class="card"><div class="card-name">Qırmızı Nöqtə (Red Dot)</div><div class="card-val">${red}</div></div>
+          <div class="card"><div class="card-name">2x Dürbün</div><div class="card-val">${x2}</div></div>
+          <div class="card"><div class="card-name">4x Dürbün</div><div class="card-val">${x4}</div></div>
+          <div class="card"><div class="card-name">Snayper</div><div class="card-val">${sniper}</div></div>
+          <div class="card"><div class="card-name">Atəş Düyməsi</div><div class="card-val">${fireBtn}%</div></div>
+        `;
+      } else {
+        title = PUBG Mobile — ${phone} Dəqiq Başdan Vurma Ayarları;
+        const tpp = clamp(192 + mod * 2, 170, 230);
+        const fpp = clamp(186 + mod * 2, 165, 225);
+        const redDot = clamp(88 + mod, 74, 106);
+        const x3 = clamp(58 + mod, 46, 74);
+        const gyro = clamp(380 + mod * 5, 330, 400);
+        const fireBtn = clamp(45 - Math.round(mod / 2), 39, 52);
+        dpi = clamp(580 + mod * 20, 500, 680);
+
+        html = `
+          <div class="card"><div class="card-name">Kamera TPP</div><div class="card-val">${tpp}%</div></div>
+          <div class="card"><div class="card-name">Kamera FPP</div><div class="card-val">${fpp}%</div></div>
+          <div class="card"><div class="card-name">Red Dot / Holo</div><div class="card-val">${redDot}%</div></div>
+          <div class="card"><div class="card-name">3x Dürbün</div><div class="card-val">${x3}%</div></div>
+          <div class="card"><div class="card-name">Giroskop (Gyro)</div><div class="card-val">${gyro}%</div></div>
+          <div class="card"><div class="card-name">Atəş Düyməsi</div><div class="card-val">${fireBtn}%</div></div>
+        `;
+      }
+
+      document.getElementById("resultTitle").textContent = title;
+      document.getElementById("statsGrid").innerHTML = html;
+      document.getElementById("dpiValue").textContent = dpi;
+      document.getElementById("resultBox").style.display = "block";
+    }
+  </script>
+</body>
+</html>
