@@ -1,0 +1,75 @@
+name: Auto Check FF & PUBG Updates
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  check-versions:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check App Store versions and update version.json
+        run: |
+          node -e '
+          const fs = require("fs");
+          (async () => {
+            const db = JSON.parse(fs.readFileSync("version.json", "utf8"));
+            const today = new Date().toISOString().slice(0, 10);
+            let changed = false;
+
+            const ffRes = await fetch("https://itunes.apple.com/lookup?id=1300146617").then(r => r.json());
+            const liveFF = ffRes.results?.[0]?.version;
+            if (liveFF && liveFF !== db.freefire.version) {
+              db.freefire.version = liveFF;
+              db.freefire.lastUpdated = today;
+              db.freefire.updateCount += 1;
+              db.freefire.patchOffset = (db.freefire.updateCount % 2 === 0) ? 2 : -1;
+              changed = true;
+            }
+
+            const pubgRes = await fetch("https://itunes.apple.com/lookup?id=1330123889").then(r => r.json());
+            const livePubg = pubgRes.results?.[0]?.version;
+            if (livePubg && livePubg !== db.pubg.version) {
+              db.pubg.version = livePubg;
+              db.pubg.lastUpdated = today;
+              db.pubg.updateCount += 1;
+              db.pubg.patchOffset = (db.pubg.updateCount % 2 === 0) ? 1 : -2;
+              changed = true;
+            }
+
+            if (changed) {
+              fs.writeFileSync("version.json", JSON.stringify(db, null, 2) + "\n");
+              process.exit(0);
+            } else {
+              console.log("No version changes.");
+              process.exit(78);
+            }
+          })();
+          ' || code=$?
+          if [ "$code" -eq 78 ]; then
+            echo "UNCHANGED=true" >> $GITHUB_ENV
+          elif [ "$code" -ne 0 ]; then
+            exit "$code"
+          else
+            echo "UNCHANGED=false" >> $GITHUB_ENV
+          fi
+
+      - name: Commit and push if updated
+        if: env.UNCHANGED == 'false'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add version.json
+          git commit -m "chore: auto-update FF/PUBG versions"
+          git push
