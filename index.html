@@ -103,6 +103,28 @@
       font-size: 15px;
     }
 
+    .tune-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tune-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tune-btn:hover {
+      border-color: #2563eb;
+    }
+
     .submit-btn {
       width: 100%;
       padding: 14px;
@@ -163,9 +185,15 @@
       <div class="group">
         <label for="style-select">Kombo Profili</label>
         <select id="style-select">
-          <option value="One-Tap">Pro Kombo (Yaxın + Orta + Uzaq Baş / Sürüşkən Ekran)</option>
-          <option value="Normal">Pro Balanslı Kombo (Bütün Silahlar Baş + Sprey)</option>
+          <option value="One-Tap">Agresiv Pro Kombo (Yaxın + Orta + Uzaq Baş / Sürüşkən Ekran)</option>
+          <option value="Normal">Kəskin Balanslı Kombo (Baş Kilidi + Təpmə Nəzarəti)</option>
         </select>
+      </div>
+
+      <div class="tune-row">
+        <button type="button" class="tune-btn" id="tune-down">- Daha Sabit / Az Sıçrayış</button>
+        <button type="button" class="tune-btn" id="tune-reset">Standart Pro (0)</button>
+        <button type="button" class="tune-btn" id="tune-up">+ Daha Kəskin / Sürətli Baş</button>
       </div>
 
       <button type="button" class="submit-btn" id="calc-btn">Kombo Həssaslıq və Ayrı DPI Yarat</button>
@@ -180,13 +208,14 @@
 
   <script>
     var viewMode = "BOTH";
+    var manualOffset = 0;
 
     function getDeviceSeed(text) {
       var clean = text.toLowerCase().replace(/\s+/g, " ").trim();
       var total = 0;
       var i = 0;
       for (i = 0; i < clean.length; i++) {
-        total = (total + clean.charCodeAt(i) * (i + 19)) % 100000;
+        total = (total + clean.charCodeAt(i) * (i + 23)) % 100000;
       }
       return total;
     }
@@ -277,53 +306,54 @@
     }
 
     function buildFreeFireCombo(rawModel, dev, isOneTap) {
-      var boost = isOneTap ? 8 : 2;
-      var genBase = dev.tier === -1 ? 196 : (dev.tier === 1 ? 186 : 192);
-      var redBase = dev.tier === -1 ? 192 : (dev.tier === 1 ? 180 : 187);
-      var s2xBase = dev.tier === -1 ? 186 : (dev.tier === 1 ? 172 : 179);
-      var s4xBase = dev.tier === -1 ? 178 : (dev.tier === 1 ? 164 : 171);
-      var snipBase = dev.tier === -1 ? 136 : (dev.tier === 1 ? 118 : 127);
-      var freeBase = dev.tier === -1 ? 160 : (dev.tier === 1 ? 145 : 152);
-      var btnBase = dev.tier === -1 ? 45 : (dev.tier === 1 ? 40 : 42);
+      var boost = (isOneTap ? 10 : 4) + manualOffset;
+      var genBase = dev.tier === -1 ? 198 : (dev.tier === 1 ? 190 : 195);
+      var redBase = dev.tier === -1 ? 195 : (dev.tier === 1 ? 185 : 191);
+      var s2xBase = dev.tier === -1 ? 190 : (dev.tier === 1 ? 178 : 185);
+      var s4xBase = dev.tier === -1 ? 184 : (dev.tier === 1 ? 170 : 178);
+      var snipBase = dev.tier === -1 ? 142 : (dev.tier === 1 ? 124 : 134);
+      var freeBase = dev.tier === -1 ? 166 : (dev.tier === 1 ? 152 : 160);
+      var btnBase = dev.tier === -1 ? 43 : (dev.tier === 1 ? 39 : 41);
 
       return (
-        "FREE FIRE KOMBO AYARLARI (YAXIN + ORTA + UZAQ BAŞ)\n" +
+        "FREE FIRE KOMBO AYARLARI (YAXIN + ORTA + UZAQ BAŞ • DÜZƏLİŞ: " + (manualOffset >= 0 ? "+" + manualOffset : manualOffset) + ")\n" +
         "Cihaz: " + rawModel + " (" + dev.brand + " • " + dev.tierLabel + ")\n\n" +
-        "Ümumi (General — Yaxın Məsafə & Sürüşkən Dönüş): " + clampNum(genBase + dev.delta + boost, 175, 200) + "\n" +
-        "Qırmızı Nöqtə (Red Dot — SMG & Yaxın/Orta Baş): " + clampNum(redBase + dev.delta + boost, 170, 200) + "\n" +
-        "2x Dürbün (Orta Məsafə Sürüşkən Drag): " + clampNum(s2xBase + dev.delta + (isOneTap ? 6 : 2), 160, 200) + "\n" +
-        "4x Dürbün (Uzaq Məsafə Dəqiq Baş): " + clampNum(s4xBase + dev.delta + (isOneTap ? 6 : 2), 150, 200) + "\n" +
-        "Snayper Dürbünü (Uzaq Məsafə Sürətli Nişan): " + clampNum(snipBase + dev.delta + (isOneTap ? 6 : 2), 105, 175) + "\n" +
-        "Sərbəst Baxış (Free Look — Sürüşkənlik): " + clampNum(freeBase + dev.delta, 130, 195) + "\n" +
-        "Atəş Düyməsi (Fire Button — Yuxarı Drag): " + clampNum(btnBase + ((dev.seed % 3) - 1), 36, 48) + "%"
+        "Ümumi (General — Yaxın Sürüşkən Dönüş & Drag): " + clampNum(genBase + dev.delta + boost, 180, 200) + "\n" +
+        "Qırmızı Nöqtə (Red Dot — Yaxın/Orta Baş): " + clampNum(redBase + dev.delta + boost, 175, 200) + "\n" +
+        "2x Dürbün (Orta Məsafə Kəskin Drag): " + clampNum(s2xBase + dev.delta + (isOneTap ? 8 : 3) + manualOffset, 165, 200) + "\n" +
+        "4x Dürbün (Uzaq Məsafə Baş Kilidi): " + clampNum(s4xBase + dev.delta + (isOneTap ? 8 : 3) + manualOffset, 155, 200) + "\n" +
+        "Snayper Dürbünü (Uzaq Sürətli Nişan): " + clampNum(snipBase + dev.delta + (isOneTap ? 7 : 3) + manualOffset, 110, 180) + "\n" +
+        "Sərbəst Baxış (Free Look — Sürüşkənlik): " + clampNum(freeBase + dev.delta + manualOffset, 135, 200) + "\n" +
+        "Atəş Düyməsi (Fire Button — Qısa Yuxarı Çəkmə): " + clampNum(btnBase + ((dev.seed % 3) - 1) - Math.round(manualOffset / 2), 35, 48) + "%"
       );
     }
 
     function buildPubgCombo(rawModel, dev, isOneTap) {
-      var camTppBase = dev.tier === -1 ? 168 : (dev.tier === 1 ? 205 : 186);
-      var camFppBase = dev.tier === -1 ? 152 : (dev.tier === 1 ? 185 : 168);
-      var adsTppBase = dev.tier === -1 ? 156 : (dev.tier === 1 ? 190 : 172);
-      var redDotBase = dev.tier === -1 ? 74 : (dev.tier === 1 ? 88 : 81);
-      var s3xBase = dev.tier === -1 ? 48 : (dev.tier === 1 ? 60 : 54);
-      var s6xBase = dev.tier === -1 ? 26 : (dev.tier === 1 ? 35 : 30);
-      var gyroTppBase = dev.tier === -1 ? 350 : (dev.tier === 1 ? 400 : 378);
-      var gyroRedBase = dev.tier === -1 ? 325 : (dev.tier === 1 ? 388 : 358);
-      var gyro3xBase = dev.tier === -1 ? 260 : (dev.tier === 1 ? 310 : 285);
-      var gyro6xBase = dev.tier === -1 ? 125 : (dev.tier === 1 ? 155 : 140);
+      var off = manualOffset * 2;
+      var camTppBase = dev.tier === -1 ? 178 : (dev.tier === 1 ? 215 : 196);
+      var camFppBase = dev.tier === -1 ? 162 : (dev.tier === 1 ? 195 : 178);
+      var adsTppBase = dev.tier === -1 ? 166 : (dev.tier === 1 ? 200 : 182);
+      var redDotBase = dev.tier === -1 ? 78 : (dev.tier === 1 ? 94 : 86);
+      var s3xBase = dev.tier === -1 ? 52 : (dev.tier === 1 ? 65 : 59);
+      var s6xBase = dev.tier === -1 ? 29 : (dev.tier === 1 ? 38 : 34);
+      var gyroTppBase = dev.tier === -1 ? 365 : (dev.tier === 1 ? 400 : 388);
+      var gyroRedBase = dev.tier === -1 ? 340 : (dev.tier === 1 ? 395 : 372);
+      var gyro3xBase = dev.tier === -1 ? 275 : (dev.tier === 1 ? 325 : 300);
+      var gyro6xBase = dev.tier === -1 ? 135 : (dev.tier === 1 ? 165 : 150);
 
       return (
-        "PUBG MOBILE KOMBO AYARLARI (YAXIN + ORTA + UZAQ BAŞ)\n" +
+        "PUBG MOBILE KOMBO AYARLARI (YAXIN + ORTA + UZAQ BAŞ • DÜZƏLİŞ: " + (manualOffset >= 0 ? "+" + manualOffset : manualOffset) + ")\n" +
         "Cihaz: " + rawModel + " (" + dev.brand + " • " + dev.tierLabel + ")\n\n" +
-        "Kamera TPP (Yaxın Sürüşkən Dönüş): " + clampNum(camTppBase + dev.delta * 2 + (isOneTap ? 10 : 3), 140, 250) + "%\n" +
-        "Kamera FPP (Yaxın Refleks): " + clampNum(camFppBase + dev.delta * 2 + (isOneTap ? 8 : 2), 130, 230) + "%\n" +
-        "ADS TPP Dürbünsüz (Yaxın Baş Kilidi): " + clampNum(adsTppBase + dev.delta * 2 + (isOneTap ? 10 : 3), 130, 240) + "%\n" +
-        "Qırmızı Nöqtə / Holographic (ADS — SMG & AR Baş): " + clampNum(redDotBase + dev.delta + (isOneTap ? 6 : 2), 55, 115) + "%\n" +
-        "3x Dürbün (ADS — Orta Məsafə): " + clampNum(s3xBase + dev.delta + (isOneTap ? 5 : 2), 36, 82) + "%\n" +
-        "6x Dürbün (ADS — Uzaq Məsafə): " + clampNum(s6xBase + ((dev.seed % 3) - 1) + (isOneTap ? 4 : 1), 18, 52) + "%\n" +
-        "Gyroscope TPP (Yaxın Sürətli Nişan): " + clampNum(gyroTppBase + dev.delta * 3 + (isOneTap ? 12 : 4), 300, 400) + "%\n" +
-        "Gyroscope Red Dot (Yaxın-Orta Baş): " + clampNum(gyroRedBase + dev.delta * 3 + (isOneTap ? 12 : 4), 280, 400) + "%\n" +
-        "Gyroscope 3x (Orta Məsafə): " + clampNum(gyro3xBase + dev.delta * 2 + (isOneTap ? 10 : 3), 220, 350) + "%\n" +
-        "Gyroscope 6x (Uzaq Məsafə): " + clampNum(gyro6xBase + dev.delta * 2 + (isOneTap ? 8 : 2), 100, 190) + "%"
+        "Kamera TPP (Yaxın Sürüşkən Dönüş): " + clampNum(camTppBase + dev.delta * 2 + (isOneTap ? 12 : 4) + off, 150, 260) + "%\n" +
+        "Kamera FPP (Yaxın Refleks): " + clampNum(camFppBase + dev.delta * 2 + (isOneTap ? 10 : 3) + off, 140, 240) + "%\n" +
+        "ADS TPP Dürbünsüz (Yaxın Baş Kilidi): " + clampNum(adsTppBase + dev.delta * 2 + (isOneTap ? 12 : 4) + off, 140, 250) + "%\n" +
+        "Qırmızı Nöqtə / Holographic (ADS — SMG & AR Baş): " + clampNum(redDotBase + dev.delta + (isOneTap ? 7 : 3) + manualOffset, 60, 120) + "%\n" +
+        "3x Dürbün (ADS — Orta Məsafə): " + clampNum(s3xBase + dev.delta + (isOneTap ? 6 : 2) + manualOffset, 40, 88) + "%\n" +
+        "6x Dürbün (ADS — Uzaq Məsafə): " + clampNum(s6xBase + ((dev.seed % 3) - 1) + (isOneTap ? 4 : 2) + manualOffset, 20, 56) + "%\n" +
+        "Gyroscope TPP (Yaxın Sürətli Nişan): " + clampNum(gyroTppBase + dev.delta * 3 + (isOneTap ? 12 : 4) + off, 310, 400) + "%\n" +
+        "Gyroscope Red Dot (Yaxın-Orta Baş): " + clampNum(gyroRedBase + dev.delta * 3 + (isOneTap ? 12 : 4) + off, 290, 400) + "%\n" +
+        "Gyroscope 3x (Orta Məsafə): " + clampNum(gyro3xBase + dev.delta * 2 + (isOneTap ? 10 : 3) + off, 230, 360) + "%\n" +
+        "Gyroscope 6x (Uzaq Məsafə): " + clampNum(gyro6xBase + dev.delta * 2 + (isOneTap ? 8 : 2) + off, 110, 200) + "%"
       );
     }
 
@@ -337,14 +367,14 @@
         );
       }
 
-      var base = 520;
+      var base = 525;
       if (dev.tier === -1) {
-        base = 575;
+        base = 580;
       } else if (dev.tier === 1) {
-        base = 470;
+        base = 475;
       }
 
-      var dpiValue = clampNum(base + ((dev.seed % 21) - 10), 410, 650);
+      var dpiValue = clampNum(base + ((dev.seed % 21) - 10) + manualOffset * 8, 410, 660);
 
       return (
         "DPI BÖLMƏSİ (AYRI — İSTƏYƏ BAĞLI)\n" +
@@ -434,6 +464,18 @@
         runComboCalculation(false);
       };
       document.getElementById("style-select").onchange = function () {
+        runComboCalculation(true);
+      };
+      document.getElementById("tune-down").onclick = function () {
+        manualOffset = Math.max(-5, manualOffset - 1);
+        runComboCalculation(true);
+      };
+      document.getElementById("tune-reset").onclick = function () {
+        manualOffset = 0;
+        runComboCalculation(true);
+      };
+      document.getElementById("tune-up").onclick = function () {
+        manualOffset = Math.min(5, manualOffset + 1);
         runComboCalculation(true);
       };
     };
