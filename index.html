@@ -15,37 +15,145 @@
       --muted: #94a3b8;
       --success: #10b981;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 20px; display: flex; justify-content: center; }
-    .container { width: 100%; max-width: 820px; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+    }
+
     header {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 18px 20px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    h1 { font-size: 1.5rem; color: #fff; }
-    .status-bar { display: flex; gap: 14px; margin-bottom: 16px; font-size: 0.9rem; }
-    .badge { background: var(--card); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; color: var(--success); font-weight: 600; }
-    .main-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
-    .game-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+
+    h1 {
+      font-size: 1.5rem;
+      color: #ffffff;
+    }
+
+    .status-bar {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .main-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .game-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
     .game-btn {
-      padding: 14px; border-radius: 10px; border: 1px solid var(--border);
-      background: #0f172a; color: var(--muted); font-size: 1rem; font-weight: 600; cursor: pointer;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .game-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .form-group { margin-bottom: 16px; }
-    label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--muted); }
+
+    .game-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
     input, select {
-      width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid #334155;
-      background: #0f172a; color: #fff; font-size: 1rem;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 1rem;
     }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
     .submit-btn {
-      width: 100%; padding: 14px; border: none; border-radius: 10px;
-      background: var(--primary); color: white; font-size: 1.05rem; font-weight: 600; cursor: pointer;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
     }
-    .submit-btn:hover { background: var(--primary-hover); }
+
+    .submit-btn:hover {
+      background: var(--primary-hover);
+    }
+
     #result-box {
-      margin-top: 20px; padding: 18px; border-radius: 10px; background: #0f172a;
-      border: 1px solid var(--border); display: none; white-space: pre-line; line-height: 1.6; font-size: 1.05rem;
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 10px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      display: none;
+      white-space: pre-line;
+      line-height: 1.65;
+      font-size: 1.02rem;
     }
   </style>
 </head>
@@ -54,26 +162,32 @@
     <header>
       <h1>SensiPro Operator Paneli</h1>
     </header>
+
     <div class="status-bar">
       <div class="badge">Sistem Aktivdir</div>
     </div>
+
     <div class="main-card">
       <div class="game-tabs">
         <button type="button" class="game-btn active" id="btn-ff" onclick="selectGame('Free Fire')">Free Fire</button>
         <button type="button" class="game-btn" id="btn-pubg" onclick="selectGame('PUBG Mobile')">PUBG Mobile</button>
       </div>
+
       <div class="form-group">
-        <label>Müştərinin Telefon Modeli</label>
-        <input type="text" id="device-model" placeholder="Məsələn: Samsung A13..." />
+        <label for="device-model">Müştərinin Telefon Modeli</label>
+        <input type="text" id="device-model" placeholder="Məsələn: Samsung A13, Redmi Note 12..." />
       </div>
+
       <div class="form-group">
-        <label>Oyun Rejimi / Stili</label>
+        <label for="play-style">Oyun Rejimi / Stili</label>
         <select id="play-style">
           <option value="One-Tap">One-Tap / Headshot</option>
           <option value="Normal">Normal / Balanslı Oyun</option>
         </select>
       </div>
+
       <button type="button" class="submit-btn" onclick="generateSettings()">Həssaslıq Ayarlarını Yarat</button>
+
       <div id="result-box"></div>
     </div>
   </div>
@@ -87,10 +201,10 @@
       document.getElementById('btn-pubg').classList.toggle('active', game === 'PUBG Mobile');
     }
 
-    function hashDevice(model) {
+    function hashDevice(str) {
       let hash = 0;
-      for (let i = 0; i < model.length; i++) {
-        hash = (hash * 31 + model.charCodeAt(i)) >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
       }
       return hash;
     }
@@ -115,7 +229,10 @@
       let output = '';
 
       if (selectedGame === 'Free Fire') {
-        output = Oyun: Free Fire\nCihaz: ${rawModel}\nRejim: ${style}\n\n +
+        output =
+          Oyun: Free Fire\n +
+          Cihaz: ${rawModel}\n +
+          Rejim: ${style}\n\n +
           Ümumi (General): ${Math.min(200, rangeVal(seed + 1, 145, 190) + boost)}\n +
           Qırmızı Nöqtə (Red Dot): ${Math.min(200, rangeVal(seed + 2, 135, 185) + boost)}\n +
           2x Dürbün: ${Math.min(200, rangeVal(seed + 3, 120, 175) + boost)}\n +
@@ -124,7 +241,10 @@
           Sərbəst Baxış: ${Math.min(200, rangeVal(seed + 6, 90, 150))}\n +
           Atəş Düyməsi: ${rangeVal(seed + 7, 42, 58)}%;
       } else {
-        output = Oyun: PUBG Mobile\nCihaz: ${rawModel}\nRejim: ${style}\n\n +
+        output =
+          Oyun: PUBG Mobile\n +
+          Cihaz: ${rawModel}\n +
+          Rejim: ${style}\n\n +
           Kamera (TPP): ${rangeVal(seed + 11, 95, 145) + (boost ? 8 : 0)}%\n +
           ADS (TPP): ${rangeVal(seed + 12, 90, 140) + (boost ? 8 : 0)}%\n +
           3x Dürbün: ${rangeVal(seed + 13, 35, 70)}%\n +
