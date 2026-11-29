@@ -5,126 +5,102 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SensiPro Operator Paneli</title>
   <style>
-    :root {
-      --bg: #0b1120;
-      --card: #111827;
-      --border: #1e293b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --success: #10b981;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: Segoe UI, Arial, sans-serif;
     }
 
     body {
-      background: var(--bg);
-      color: var(--text);
+      background-color: #0b1120;
+      color: #f8fafc;
       padding: 20px;
-      display: flex;
-      justify-content: center;
       min-height: 100vh;
     }
 
     .container {
-      width: 100%;
       max-width: 820px;
+      margin: 0 auto;
     }
 
-    header {
-      background: var(--card);
-      border: 1px solid var(--border);
+    .header {
+      background-color: #111827;
+      border: 1px solid #1e293b;
       border-radius: 12px;
       padding: 18px 20px;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      margin-bottom: 14px;
     }
 
-    h1 {
-      font-size: 1.5rem;
+    .header h1 {
+      font-size: 24px;
       color: #ffffff;
     }
 
-    .status-bar {
-      display: flex;
-      gap: 14px;
-      margin-bottom: 16px;
-      font-size: 0.9rem;
-    }
-
     .badge {
-      background: var(--card);
-      border: 1px solid var(--border);
+      display: inline-block;
+      background-color: #111827;
+      border: 1px solid #1e293b;
+      color: #10b981;
       padding: 8px 14px;
       border-radius: 8px;
-      color: var(--success);
+      font-size: 14px;
       font-weight: 600;
+      margin-bottom: 16px;
     }
 
-    .main-card {
-      background: var(--card);
-      border: 1px solid var(--border);
+    .card {
+      background-color: #111827;
+      border: 1px solid #1e293b;
       border-radius: 12px;
       padding: 22px;
     }
 
-    .game-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .tabs {
+      display: flex;
       gap: 12px;
       margin-bottom: 20px;
     }
 
-    .game-btn {
+    .tab-btn {
+      flex: 1;
       padding: 14px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0f172a;
-      color: var(--muted);
-      font-size: 1rem;
+      border: 1px solid #1e293b;
+      background-color: #0f172a;
+      color: #94a3b8;
+      font-size: 16px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
-    .game-btn.active {
-      background: var(--primary);
+    .tab-btn.active {
+      background-color: #2563eb;
       color: #ffffff;
-      border-color: var(--primary);
+      border-color: #2563eb;
     }
 
-    .form-group {
+    .group {
       margin-bottom: 16px;
     }
 
-    label {
+    .group label {
       display: block;
       margin-bottom: 8px;
+      color: #cbd5e1;
+      font-size: 14px;
       font-weight: 500;
-      color: var(--muted);
     }
 
-    input, select {
+    .group input,
+    .group select {
       width: 100%;
       padding: 12px 14px;
       border-radius: 8px;
       border: 1px solid #334155;
-      background: #0f172a;
+      background-color: #0f172a;
       color: #ffffff;
-      font-size: 1rem;
-    }
-
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--primary);
+      font-size: 15px;
     }
 
     .submit-btn {
@@ -132,285 +108,281 @@
       padding: 14px;
       border: none;
       border-radius: 10px;
-      background: var(--primary);
+      background-color: #2563eb;
       color: #ffffff;
-      font-size: 1.05rem;
+      font-size: 16px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s ease;
     }
 
     .submit-btn:hover {
-      background: var(--primary-hover);
+      background-color: #1d4ed8;
     }
 
-    #result-box {
+    .result-box {
       margin-top: 20px;
       padding: 18px;
       border-radius: 10px;
-      background: #0f172a;
-      border: 1px solid var(--border);
-      display: none;
+      background-color: #0f172a;
+      border: 1px solid #334155;
       white-space: pre-line;
-      line-height: 1.65;
-      font-size: 1.02rem;
+      line-height: 1.7;
+      font-size: 15px;
+      display: none;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
+    <div class="header">
       <h1>SensiPro Operator Paneli</h1>
-    </header>
-
-    <div class="status-bar">
-      <div class="badge" id="active-mode-badge">Sistem Aktivdir • Seçilmiş Oyun: Free Fire</div>
     </div>
 
-    <div class="main-card">
-      <div class="game-tabs">
-        <button type="button" class="game-btn active" id="btn-ff" data-game="Free Fire">Free Fire</button>
-        <button type="button" class="game-btn" id="btn-pubg" data-game="PUBG Mobile">PUBG Mobile</button>
+    <div class="badge" id="status-badge">Sistem Aktivdir - Oyun: Free Fire</div>
+
+    <div class="card">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tab-ff">Free Fire</button>
+        <button type="button" class="tab-btn" id="tab-pubg">PUBG Mobile</button>
       </div>
 
-      <div class="form-group">
-        <label for="device-model">Müştərinin Telefon Modeli</label>
-        <input type="text" id="device-model" placeholder="Məsələn: Samsung A13, Redmi Note 12, iPhone 13, Poco X5..." />
+      <div class="group">
+        <label for="model-input">Müştərinin Telefon Modeli</label>
+        <input type="text" id="model-input" placeholder="Məsələn: Samsung A13, Redmi Note 12, iPhone 13..." />
       </div>
 
-      <div class="form-group">
-        <label for="play-style">Oyun Rejimi / Stili</label>
-        <select id="play-style">
+      <div class="group">
+        <label for="style-select">Oyun Rejimi / Stili</label>
+        <select id="style-select">
           <option value="One-Tap">One-Tap / Headshot</option>
           <option value="Normal">Normal / Balanslı Oyun</option>
         </select>
       </div>
 
-      <button type="button" class="submit-btn" id="generate-btn">Həssaslıq və DPI Yarat</button>
+      <button type="button" class="submit-btn" id="calc-btn">Həssaslıq və DPI Yarat</button>
 
-      <div id="result-box"></div>
+      <div class="result-box" id="result-box"></div>
     </div>
   </div>
 
   <script>
-    (function () {
-      let selectedGame = 'Free Fire';
+    var activeGame = "Free Fire";
 
-      function modelHash(str) {
-        let h = 2166136261;
-        for (let i = 0; i < str.length; i++) {
-          h ^= str.charCodeAt(i);
-          h = Math.imul(h, 16777619);
+    function getNumberSeed(text) {
+      var clean = text.toLowerCase().replace(/\s+/g, " ").trim();
+      var total = 0;
+      var i = 0;
+      for (i = 0; i < clean.length; i++) {
+        total = (total + clean.charCodeAt(i) * (i + 7)) % 100000;
+      }
+      return total;
+    }
+
+    function limitValue(num, minVal, maxVal) {
+      if (num < minVal) {
+        return minVal;
+      }
+      if (num > maxVal) {
+        return maxVal;
+      }
+      return Math.round(num);
+    }
+
+    function detectDeviceInfo(rawName) {
+      var lower = rawName.toLowerCase();
+      var seed = getNumberSeed(lower);
+      var brand = "Android Cihaz";
+      var tier = 0;
+      var tierText = "Orta Sinif";
+
+      if (lower.indexOf("iphone") !== -1 || lower.indexOf("ipad") !== -1) {
+        brand = "Apple (iOS)";
+        tier = 1;
+        tierText = "iOS Yüksək Cavabdehlik";
+      } else if (lower.indexOf("samsung") !== -1 || lower.indexOf("galaxy") !== -1) {
+        brand = "Samsung Galaxy";
+      } else if (lower.indexOf("redmi") !== -1) {
+        brand = "Xiaomi Redmi";
+      } else if (lower.indexOf("poco") !== -1) {
+        brand = "Xiaomi POCO";
+      } else if (lower.indexOf("realme") !== -1) {
+        brand = "Realme";
+      } else if (lower.indexOf("tecno") !== -1) {
+        brand = "Tecno";
+      } else if (lower.indexOf("infinix") !== -1) {
+        brand = "Infinix";
+      } else if (lower.indexOf("huawei") !== -1 || lower.indexOf("honor") !== -1) {
+        brand = "Huawei / Honor";
+      }
+
+      if (brand !== "Apple (iOS)") {
+        if (
+          lower.indexOf("pro") !== -1 ||
+          lower.indexOf("ultra") !== -1 ||
+          lower.indexOf("plus") !== -1 ||
+          lower.indexOf("gt") !== -1 ||
+          lower.indexOf("rog") !== -1 ||
+          lower.indexOf("s22") !== -1 ||
+          lower.indexOf("s23") !== -1 ||
+          lower.indexOf("s24") !== -1 ||
+          lower.indexOf("s25") !== -1 ||
+          lower.indexOf("f5") !== -1 ||
+          lower.indexOf("f6") !== -1 ||
+          lower.indexOf("x6") !== -1 ||
+          lower.indexOf("x7") !== -1
+        ) {
+          tier = 1;
+          tierText = "Yüksək Performans";
+        } else if (
+          lower.indexOf("a0") !== -1 ||
+          lower.indexOf("a1") !== -1 ||
+          lower.indexOf("a2") !== -1 ||
+          lower.indexOf("c1") !== -1 ||
+          lower.indexOf("c2") !== -1 ||
+          lower.indexOf("c3") !== -1 ||
+          lower.indexOf("c5") !== -1 ||
+          lower.indexOf("hot") !== -1 ||
+          lower.indexOf("smart") !== -1 ||
+          lower.indexOf("pop") !== -1 ||
+          lower.indexOf("spark") !== -1 ||
+          lower.indexOf("9a") !== -1 ||
+          lower.indexOf("10a") !== -1 ||
+          lower.indexOf("12c") !== -1
+        ) {
+          tier = -1;
+          tierText = "Büdcə / Standart";
         }
-        return h >>> 0;
       }
 
-      function clamp(val, min, max) {
-        return Math.max(min, Math.min(max, Math.round(val)));
+      return {
+        brand: brand,
+        tier: tier,
+        tierText: tierText,
+        seed: seed,
+        offset: (seed % 7) - 3
+      };
+    }
+
+    function buildDpiText(info, isOneTap, isPubg) {
+      var baseDpi = 470;
+      var styleAdd = isOneTap ? 35 : -15;
+      var gameAdd = isPubg ? -20 : 0;
+      var devAdd = (info.seed % 21) - 10;
+      var dpiVal = 470;
+
+      if (info.brand === "Apple (iOS)") {
+        return "Yoxdur (iOS-da DPI yoxdur - Toxunma sürəti: Standart)";
       }
 
-      function analyzeUniversalDevice(rawModel) {
-        const m = rawModel.toLowerCase().replace(/\s+/g, ' ').trim();
-        const seed = modelHash(m);
+      if (info.tier === -1) {
+        baseDpi = 510;
+      } else if (info.tier === 1) {
+        baseDpi = 430;
+      }
 
-        let brand = 'Android Cihaz';
-        if (m.includes('iphone') || m.includes('ipad')) brand = 'Apple (iOS)';
-        else if (m.includes('samsung') || m.includes('galaxy')) brand = 'Samsung Galaxy';
-        else if (m.includes('redmi')) brand = 'Xiaomi Redmi';
-        else if (m.includes('poco')) brand = 'Xiaomi POCO';
-        else if (m.includes('xiaomi') || m.includes('mi ')) brand = 'Xiaomi';
-        else if (m.includes('realme')) brand = 'Realme';
-        else if (m.includes('tecno')) brand = 'Tecno';
-        else if (m.includes('infinix')) brand = 'Infinix';
-        else if (m.includes('huawei') || m.includes('honor')) brand = 'Huawei / Honor';
-        else if (m.includes('oppo') || m.includes('oneplus') || m.includes('vivo')) brand = 'Oppo / OnePlus / Vivo';
+      dpiVal = limitValue(baseDpi + styleAdd + gameAdd + devAdd, 360, 600);
+      return dpiVal + " DPI (Smallest Width: " + dpiVal + ")";
+    }
 
-        let level = 0;
-        let categoryLabel = 'Orta Sinif';
+    function showSettings(isSilent) {
+      var modelEl = document.getElementById("model-input");
+      var styleEl = document.getElementById("style-select");
+      var boxEl = document.getElementById("result-box");
 
-        const isHigh =
-          m.includes('pro') || m.includes('ultra') || m.includes('plus') || m.includes('+') ||
-          m.includes('max') || m.includes('gt') || m.includes('rog') || m.includes('redmagic') ||
-          m.includes('s21') || m.includes('s22') || m.includes('s23') || m.includes('s24') || m.includes('s25') ||
-          m.includes('f3') || m.includes('f4') || m.includes('f5') || m.includes('f6') || m.includes('x6') || m.includes('x7') ||
-          m.includes('13') || m.includes('14') || m.includes('15') || m.includes('16') || m.includes('17');
+      var rawModel = modelEl.value.trim();
+      var styleVal = styleEl.value;
+      var isOneTap = styleVal === "One-Tap";
 
-        const isBudget =
-          m.includes('a0') || m.includes('a1') || m.includes('a2') || m.includes('a03') || m.includes('a04') || m.includes('a05') ||
-          m.includes('c1') || m.includes('c2') || m.includes('c3') || m.includes('c5') || m.includes('c6') ||
-          m.includes('hot') || m.includes('smart') || m.includes('pop') || m.includes('spark') ||
-          m.includes('y0') || m.includes('y1') || m.includes('y2') || m.includes('9a') || m.includes('9c') || m.includes('10a') || m.includes('12c');
-
-        if (m.includes('iphone') || m.includes('ipad')) {
-          categoryLabel = 'iOS Ekran Cavabdehliyi';
-          level = (m.includes('13') || m.includes('14') || m.includes('15') || m.includes('16') || m.includes('pro')) ? 1 : 0;
-        } else if (isHigh && !isBudget) {
-          level = 1;
-          categoryLabel = 'Yüksək Performans / Sürətli Ekran';
-        } else if (isBudget) {
-          level = -1;
-          categoryLabel = 'Büdcə / Standart Ekran';
+      if (!rawModel) {
+        if (!isSilent) {
+          boxEl.style.display = "block";
+          boxEl.textContent = "Zəhmət olmasa telefon modelini yazın (məsələn: Samsung A13).";
         }
-
-        const jitter = (seed % 7) - 3;
-
-        const ffBaseGen = level === -1 ? 184 : (level === 1 ? 160 : 173);
-        const ffBaseRed = level === -1 ? 176 : (level === 1 ? 152 : 165);
-        const ffBase2x = level === -1 ? 164 : (level === 1 ? 142 : 155);
-        const ffBase4x = level === -1 ? 154 : (level === 1 ? 132 : 145);
-        const ffBaseSnip = level === -1 ? 104 : (level === 1 ? 84 : 94);
-        const ffBaseFree = level === -1 ? 130 : (level === 1 ? 112 : 121);
-        const ffBaseBtn = level === -1 ? 51 : (level === 1 ? 44 : 48);
-
-        const pubgBaseCam = level === -1 ? 122 : (level === 1 ? 154 : 138);
-        const pubgBaseAds = level === -1 ? 114 : (level === 1 ? 142 : 128);
-        const pubgBase3x = level === -1 ? 52 : (level === 1 ? 67 : 60);
-        const pubgBase6x = level === -1 ? 28 : (level === 1 ? 37 : 33);
-        const pubgBaseGyroTpp = level === -1 ? 270 : (level === 1 ? 370 : 325);
-        const pubgBaseGyro3x = level === -1 ? 195 : (level === 1 ? 248 : 222);
-
-        return {
-          brand,
-          categoryLabel,
-          seed,
-          jitter,
-          level,
-          ff: {
-            gen: ffBaseGen + jitter,
-            red: ffBaseRed + jitter,
-            s2x: ffBase2x + jitter,
-            s4x: ffBase4x + jitter,
-            snip: ffBaseSnip + jitter,
-            free: ffBaseFree + jitter,
-            btn: ffBaseBtn + ((seed % 3) - 1)
-          },
-          pubg: {
-            camTpp: pubgBaseCam + jitter * 2,
-            adsTpp: pubgBaseAds + jitter * 2,
-            s3x: pubgBase3x + jitter,
-            s6x: pubgBase6x + ((seed % 3) - 1),
-            gyroTpp: pubgBaseGyroTpp + jitter * 4,
-            gyro3x: pubgBaseGyro3x + jitter * 3
-          }
-        };
+        return;
       }
 
-      function getExactDpi(dev, isOneTap, isPubg) {
-        if (dev.brand === 'Apple (iOS)') {
-          return 'Yoxdur (iOS-da DPI tənzimləməsi olmur — Toxunma sürəti: Standart)';
-        }
+      var info = detectDeviceInfo(rawModel);
+      var styleShift = isOneTap ? 8 : -6;
+      var text = "";
 
-        const baseDpi = dev.level === -1 ? 510 : (dev.level === 1 ? 430 : 470);
-        const styleShift = isOneTap ? 35 : -15;
-        const gameShift = isPubg ? -20 : 0;
-        const modelOffset = (dev.seed % 25) - 12;
-        const dpiValue = clamp(baseDpi + styleShift + gameShift + modelOffset, 360, 600);
+      if (activeGame === "Free Fire") {
+        var baseGen = info.tier === -1 ? 184 : (info.tier === 1 ? 160 : 173);
+        var baseRed = info.tier === -1 ? 176 : (info.tier === 1 ? 152 : 165);
+        var base2x = info.tier === -1 ? 164 : (info.tier === 1 ? 142 : 155);
+        var base4x = info.tier === -1 ? 154 : (info.tier === 1 ? 132 : 145);
+        var baseSnip = info.tier === -1 ? 104 : (info.tier === 1 ? 84 : 94);
+        var baseFree = info.tier === -1 ? 130 : (info.tier === 1 ? 112 : 121);
+        var baseBtn = info.tier === -1 ? 51 : (info.tier === 1 ? 44 : 48);
 
-        return ${dpiValue} DPI (Smallest Width: ${dpiValue});
+        text =
+          "Oyun: Free Fire\n" +
+          "Cihaz: " + rawModel + " (" + info.brand + " - " + info.tierText + ")\n" +
+          "Rejim: " + (isOneTap ? "One-Tap / Headshot" : "Normal / Balanslı Oyun") + "\n" +
+          "DPI Kodu: " + buildDpiText(info, isOneTap, false) + "\n\n" +
+          "Ümumi (General): " + limitValue(baseGen + info.offset + styleShift, 120, 200) + "\n" +
+          "Qırmızı Nöqtə (Red Dot): " + limitValue(baseRed + info.offset + styleShift, 115, 200) + "\n" +
+          "2x Dürbün: " + limitValue(base2x + info.offset + (isOneTap ? 6 : -5), 100, 200) + "\n" +
+          "4x Dürbün: " + limitValue(base4x + info.offset + (isOneTap ? 5 : -5), 95, 200) + "\n" +
+          "Snayper Dürbünü: " + limitValue(baseSnip + info.offset + (isOneTap ? 4 : -4), 50, 160) + "\n" +
+          "Sərbəst Baxış: " + limitValue(baseFree + info.offset + (isOneTap ? 4 : -4), 70, 180) + "\n" +
+          "Atəş Düyməsi: " + limitValue(baseBtn + ((info.seed % 3) - 1) + (isOneTap ? 3 : -2), 38, 62) + "%";
+      } else {
+        var baseCam = info.tier === -1 ? 122 : (info.tier === 1 ? 154 : 138);
+        var baseAds = info.tier === -1 ? 114 : (info.tier === 1 ? 142 : 128);
+        var base3x = info.tier === -1 ? 52 : (info.tier === 1 ? 67 : 60);
+        var base6x = info.tier === -1 ? 28 : (info.tier === 1 ? 37 : 33);
+        var baseGyroTpp = info.tier === -1 ? 270 : (info.tier === 1 ? 370 : 325);
+        var baseGyro3x = info.tier === -1 ? 195 : (info.tier === 1 ? 248 : 222);
+
+        text =
+          "Oyun: PUBG Mobile\n" +
+          "Cihaz: " + rawModel + " (" + info.brand + " - " + info.tierText + ")\n" +
+          "Rejim: " + (isOneTap ? "One-Tap / Headshot" : "Normal / Balanslı Oyun") + "\n" +
+          "DPI Kodu: " + buildDpiText(info, isOneTap, true) + "\n\n" +
+          "Kamera Həssaslığı (TPP): " + limitValue(baseCam + info.offset * 2 + (isOneTap ? 10 : -5), 85, 220) + "%\n" +
+          "ADS Həssaslığı (TPP): " + limitValue(baseAds + info.offset * 2 + (isOneTap ? 8 : -5), 80, 210) + "%\n" +
+          "3x Dürbün (ADS): " + limitValue(base3x + info.offset + (isOneTap ? 5 : -4), 25, 110) + "%\n" +
+          "6x Dürbün (ADS): " + limitValue(base6x + ((info.seed % 3) - 1) + (isOneTap ? 3 : -3), 12, 70) + "%\n" +
+          "Gyroscope (TPP): " + limitValue(baseGyroTpp + info.offset * 4 + (isOneTap ? 15 : -10), 180, 400) + "%\n" +
+          "Gyroscope (3x): " + limitValue(baseGyro3x + info.offset * 3 + (isOneTap ? 10 : -8), 110, 320) + "%";
       }
 
-      function renderOutput(autoUpdate) {
-        const modelInput = document.getElementById('device-model');
-        const styleSelect = document.getElementById('play-style');
-        const box = document.getElementById('result-box');
+      boxEl.style.display = "block";
+      boxEl.textContent = text;
+    }
 
-        const rawModel = modelInput.value.trim();
-        const style = styleSelect.value;
+    function setGame(gameName) {
+      activeGame = gameName;
+      var ffBtn = document.getElementById("tab-ff");
+      var pubgBtn = document.getElementById("tab-pubg");
+      var badgeEl = document.getElementById("status-badge");
 
-        if (!rawModel) {
-          if (!autoUpdate) {
-            box.style.display = 'block';
-            box.textContent = 'Zəhmət olmasa telefon modelini daxil edin (məsələn: Samsung A13 və ya Redmi Note 12).';
-          }
-          return;
-        }
-
-        const dev = analyzeUniversalDevice(rawModel);
-        const isOneTap = style === 'One-Tap';
-        let output = '';
-
-        if (selectedGame === 'Free Fire') {
-          const gen = clamp(dev.ff.gen + (isOneTap ? 8 : -6), 120, 200);
-          const red = clamp(dev.ff.red + (isOneTap ? 8 : -6), 115, 200);
-          const s2x = clamp(dev.ff.s2x + (isOneTap ? 6 : -5), 100, 200);
-          const s4x = clamp(dev.ff.s4x + (isOneTap ? 5 : -5), 95, 200);
-          const snip = clamp(dev.ff.snip + (isOneTap ? 4 : -4), 50, 160);
-          const free = clamp(dev.ff.free + (isOneTap ? 4 : -4), 70, 180);
-          const btn = clamp(dev.ff.btn + (isOneTap ? 3 : -2), 38, 62);
-          const dpiCode = getExactDpi(dev, isOneTap, false);
-
-          output =
-            Oyun: Free Fire\n +
-            Cihaz: ${rawModel} (${dev.brand} • ${dev.categoryLabel})\n +
-            Rejim: ${isOneTap ? 'One-Tap / Headshot' : 'Normal / Balanslı Oyun'}\n +
-            DPI Kodu: ${dpiCode}\n\n +
-            Ümumi (General): ${gen}\n +
-            Qırmızı Nöqtə (Red Dot): ${red}\n +
-            2x Dürbün: ${s2x}\n +
-            4x Dürbün: ${s4x}\n +
-            Snayper Dürbünü: ${snip}\n +
-            Sərbəst Baxış (Free Look): ${free}\n +
-            Atəş Düyməsi (Fire Button): ${btn}%;
-        } else {
-          const camTpp = clamp(dev.pubg.camTpp + (isOneTap ? 10 : -5), 85, 220);
-          const adsTpp = clamp(dev.pubg.adsTpp + (isOneTap ? 8 : -5), 80, 210);
-          const s3x = clamp(dev.pubg.s3x + (isOneTap ? 5 : -4), 25, 110);
-          const s6x = clamp(dev.pubg.s6x + (isOneTap ? 3 : -3), 12, 70);
-          const gyroTpp = clamp(dev.pubg.gyroTpp + (isOneTap ? 15 : -10), 180, 400);
-          const gyro3x = clamp(dev.pubg.gyro3x + (isOneTap ? 10 : -8), 110, 320);
-          const dpiCode = getExactDpi(dev, isOneTap, true);
-
-          output =
-            Oyun: PUBG Mobile\n +
-            Cihaz: ${rawModel} (${dev.brand} • ${dev.categoryLabel})\n +
-            Rejim: ${isOneTap ? 'One-Tap / Headshot' : 'Normal / Balanslı Oyun'}\n +
-            DPI Kodu: ${dpiCode}\n\n +
-            Kamera Həssaslığı (TPP Dürbünsüz): ${camTpp}%\n +
-            ADS Həssaslığı (TPP Dürbünsüz): ${adsTpp}%\n +
-            3x Dürbün (ADS): ${s3x}%\n +
-            6x Dürbün (ADS): ${s6x}%\n +
-            Gyroscope (TPP Dürbünsüz): ${gyroTpp}%\n +
-            Gyroscope (3x Dürbün): ${gyro3x}%;
-        }
-
-        box.style.display = 'block';
-        box.textContent = output;
+      if (gameName === "Free Fire") {
+        ffBtn.className = "tab-btn active";
+        pubgBtn.className = "tab-btn";
+      } else {
+        ffBtn.className = "tab-btn";
+        pubgBtn.className = "tab-btn active";
       }
 
-      function selectGame(game) {
-        selectedGame = game;
-        const btnFf = document.getElementById('btn-ff');
-        const btnPubg = document.getElementById('btn-pubg');
-        const badge = document.getElementById('active-mode-badge');
+      badgeEl.textContent = "Sistem Aktivdir - Oyun: " + gameName;
+      showSettings(true);
+    }
 
-        btnFf.classList.toggle('active', game === 'Free Fire');
-        btnPubg.classList.toggle('active', game === 'PUBG Mobile');
-        badge.textContent = Sistem Aktivdir • Seçilmiş Oyun: ${game};
-
-        renderOutput(true);
-      }
-
-      document.addEventListener('DOMContentLoaded', function () {
-        document.getElementById('btn-ff').addEventListener('click', function () {
-          selectGame('Free Fire');
-        });
-        document.getElementById('btn-pubg').addEventListener('click', function () {
-          selectGame('PUBG Mobile');
-        });
-        document.getElementById('generate-btn').addEventListener('click', function () {
-          renderOutput(false);
-        });
-        document.getElementById('device-model').addEventListener('keydown', function (e) {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            renderOutput(false);
-          }
-        });
-        document.getElementById('play-style').addEventListener('change', function () {
-          renderOutput(true);
-        });
-      });
-    })();
+    window.onload = function () {
+      document.getElementById("tab-ff").onclick = function () {
+        setGame("Free Fire");
+      };
+      document.getElementById("tab-pubg").onclick = function () {
+        setGame("PUBG Mobile");
+      };
+      document.getElementById("calc-btn").onclick = function () {
+        showSettings(false);
+      };
+      document.getElementById("style-select").onchange = function () {
+        showSettings(true);
+      };
+    };
   </script>
 </body>
 </html>
