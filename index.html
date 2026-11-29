@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SensiPro — Avtomatik Həssaslıq Operator Paneli</title>
+    <style>
+        :root {
+            --bg: #0b1120;
+            --card: #111827;
+            --border: #1e293b;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --success: #10b981;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: var(--bg); color: var(--text); padding: 20px; display: flex; justify-content: center; }
+        .container { width: 100%; max-width: 680px; }
+        
+        .header {
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--card); border: 1px solid var(--border);
+            padding: 16px 20px; border-radius: 14px; margin-bottom: 18px;
+        }
+        .header h1 { font-size: 1.25rem; color: #fff; }
+        .header p { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+        .sync-btn {
+            background: #1e293b; color: #38bdf8; border: 1px solid #334155;
+            padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+        }
+        .sync-btn:hover { background: #334155; }
+
+        .status-bar {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px;
+        }
+        .status-card {
+            background: var(--card); border: 1px solid var(--border);
+            padding: 12px 16px; border-radius: 12px; font-size: 0.85rem;
+        }
+        .status-card span { color: var(--success); font-weight: 700; }
+
+        .main-card {
+            background: var(--card); border: 1px solid var(--border);
+            padding: 22px; border-radius: 16px;
+        }
+        .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+        .tab {
+            padding: 12px; border-radius: 10px; border: 1px solid var(--border);
+            background: #0f172a; color: var(--muted); font-weight: 700; cursor: pointer; text-align: center;
+        }
+        .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+        input, select {
+            width: 100%; padding: 13px 15px; border-radius: 10px;
+            border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 1rem;
+        }
+        input:focus, select:focus { outline: none; border-color: var(--primary); }
+
+        .generate-btn {
+            width: 100%; padding: 14px; background: var(--primary); color: #fff;
+            border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer;
+        }
+        .generate-btn:hover { background: var(--primary-hover); }
+
+        .result-box {
+            margin-top: 20px; background: #0f172a; border: 1px solid #334155;
+            border-radius: 12px; padding: 18px; display: none;
+        }
+        .result-header {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid #1e293b; padding-bottom: 10px; margin-bottom: 12px;
+        }
+        .badge { background: rgba(16, 185, 129, 0.15); color: var(--success); padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; }
+        .setting-row {
+            display: flex; justify-content: space-between; padding: 8px 0;
+            border-bottom: 1px dashed #1e293b; font-size: 0.95rem;
+        }
+        .setting-row strong { color: #38bdf8; }
+
+        .copy-btn {
+            margin-top: 15px; width: 100%; padding: 13px; background: var(--success);
+            color: #022c22; border: none; border-radius: 10px; font-weight: 800; font-size: 0.95rem; cursor: pointer;
+        }
+        .copy-btn:hover { opacity: 0.92; }
+
+        .history { margin-top: 18px; }
+        .history h4 { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; }
+        .history-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .history-chip {
+            background: #1e293b; color: #e2e8f0; padding: 6px 12px;
+            border-radius: 20px; font-size: 0.8rem; cursor: pointer; border: 1px solid #334155;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>🎯 SensiPro Operator Paneli</h1>
+                <p>Avtomatik Yeniləmə İzləyicisi Aktivdir</p>
+            </div>
+            <button class="sync-btn" onclick="forceSync()">🔄 İndi Yoxla</button>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-card">
+                🔥 Free Fire: <span id="ff-ver">Yüklənir...</span><br>
+                <small style="color:#64748b" id="ff-date"></small>
+            </div>
+            <div class="status-card">
+                🪂 PUBG Mobile: <span id="pubg-ver">Yüklənir...</span><br>
+                <small style="color:#64748b" id="pubg-date"></small>
+            </div>
+        </div>
+
+        <div class="main-card">
+            <div class="tabs">
+                <div class="tab active" id="tab-ff" onclick="selectGame('freefire')">🔥 Free Fire</div>
+                <div class="tab" id="tab-pubg" onclick="selectGame('pubg')">🪂 PUBG Mobile</div>
+            </div>
+
+            <div class="form-group">
+                <label>Müştərinin Telefon Modeli (Məs: Samsung A13, Redmi Note 12, iPhone 13)</label>
+                <input type="text" id="deviceInput" placeholder="Telefonun markasını və modelini yazın..." onkeypress="if(event.key==='Enter') getSettings()">
+            </div>
+
+            <div class="form-group">
+                <label>Oyun Rejimi / Stili</label>
+                <select id="styleSelect">
+                    <option value="headshot">One-Tap / Headshot (Maksimum Dəqiqlik)</option>
+                    <option value="balanced">Normal / Balanslı Oyun</option>
+                </select>
+            </div>
+
+            <button class="generate-btn" onclick="getSettings()">⚡ Həssaslıq Ayarlarını Yarat</button>
+
+            <div class="result-box" id="resultBox">
+                <div class="result-header">
+                    <strong id="resTitle">Samsung A13</strong>
+                    <span class="badge" id="resVersion">v1.108.1 Uyğun</span>
+                </div>
+                <div id="settingsList"></div>
+                <button class="copy-btn" id="copyBtn" onclick="copyWhatsApp()">📋 WhatsApp Üçün Hazır Mesajı Kopyala</button>
+            </div>
+
+            <div class="history" id="historySection" style="display:none;">
+                <h4>Son Sorğular:</h4>
+                <div class="history-list" id="historyList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentGame = 'freefire';
+        let lastWhatsAppText = '';
+        let historyItems = JSON.parse(localStorage.getItem('sensiHistory') || '[]');
+
+        async function loadStatus() {
+            const res = await fetch('/api/status');
+            const data = await res.json();
+            document.getElementById('ff-ver').innerText = v${data.freefire.version};
+            document.getElementById('ff-date').innerText = Yeniləndi: ${data.freefire.lastUpdated};
+            document.getElementById('pubg-ver').innerText = v${data.pubg.version};
+            document.getElementById('pubg-date').innerText = Yeniləndi: ${data.pubg.lastUpdated};
+        }
+
+        async function forceSync() {
+            const btn = document.querySelector('.sync-btn');
+            btn.innerText = '⏳ Yoxlanılır...';
+            await fetch('/api/force-sync', { method: 'POST' });
+            await loadStatus();
+            btn.innerText = '✅ Yeniləndi';
+            setTimeout(() => btn.innerText = '🔄 İndi Yoxla', 2000);
+        }
+
+        function selectGame(game) {
+            currentGame = game;
+            document.getElementById('tab-ff').classList.toggle('active', game === 'freefire');
+            document.getElementById('tab-pubg').classList.toggle('active', game === 'pubg');
+
+            const styleSelect = document.getElementById('styleSelect');
+            if (game === 'freefire') {
+                styleSelect.innerHTML = `
+                    <option value="headshot">One-Tap / Headshot (Maksimum Dəqiqlik)</option>
+                    <option value="balanced">Normal / Balanslı Oyun</option>
+                `;
+            } else {
+                styleSelect.innerHTML = `
+                    <option value="nogyro">Gyroscope-suz (Barmaqla Sprey)</option>
+                    <option value="gyro">Gyroscope-lu (Tam Nəzarət)</option>
+                `;
+            }
+        }
+
+        async function getSettings(prefillDevice = null) {
+            const device = prefillDevice || document.getElementById('deviceInput').value.trim();
+            if (!device) return alert('Zəhmət olmasa telefon modelini yazın!');
+
+            if (prefillDevice) document.getElementById('deviceInput').value = prefillDevice;
+            const style = document.getElementById('styleSelect').value;
+
+            const res = await fetch('/api/get-sensitivity', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ device, game: currentGame, style })
+            });
+
+            const data = await res.json();
+            renderResult(device, data);
+            saveHistory(device, currentGame);
+        }
+
+        function renderResult(device, data) {
+            document.getElementById('resultBox').style.display = 'block';
+            document.getElementById('resTitle').innerText = ${device.toUpperCase()} — ${data.gameName};
+            document.getElementById('resVersion').innerText = Versiya ${data.version} (Güncəl);
+
+            const list = document.getElementById('settingsList');
+            list.innerHTML = '';
+
+            let waLines = [
+                🎯 *${device.toUpperCase()} — ${data.gameName} Özəl Həssaslıq Ayarları*,
+                ✅ _Son Yeniləməyə (${data.version}) Tam Uyğunlaşdırılıb_,
+                ────────────────────
+            ];
+
+            for (const [key, value] of Object.entries(data.settings)) {
+                list.innerHTML += <div class="setting-row"><span>${key}</span><strong>${value}</strong></div>;
+                waLines.push(▪️ *${key}:* ${value});
+            }
+
+            waLines.push(────────────────────);
+            waLines.push(🔥 _Ayarları tətbiq etdikdən sonra məşq meydançasında 5 dəqiqə test edin._);
+            lastWhatsAppText = waLines.join('\n');
+        }
+
+        function copyWhatsApp() {
+            navigator.clipboard.writeText(lastWhatsAppText);
+            const btn = document.getElementById('copyBtn');
+            btn.innerText = '✅ Kopyalandı! WhatsApp-a Yapışdırın';
+            setTimeout(() => btn.innerText = '📋 WhatsApp Üçün Hazır Mesajı Kopyala', 2500);
+        }
+
+        function saveHistory(device, game) {
+            const label = ${device} (${game === 'freefire' ? 'FF' : 'PUBG'});
+            historyItems = [label, ...historyItems.filter(i => i !== label)].slice(0, 8);
+            localStorage.setItem('sensiHistory', JSON.stringify(historyItems));
+            renderHistory();
+        }
+
+        function renderHistory() {
+            if (historyItems.length === 0) return;
+            document.getElementById('historySection').style.display = 'block';
+            const container = document.getElementById('historyList');
+            container.innerHTML = historyItems.map(item => {
+                const devName = item.split(' (')[0];
+                return <div class="history-chip" onclick="getSettings('${devName}')">${item}</div>;
+            }).join('');
+        }
+
+        loadStatus();
+        renderHistory();
+    </script>
+</body>
+</html>
