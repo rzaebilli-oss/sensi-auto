@@ -20,7 +20,7 @@
     }
 
     .container {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
     }
 
@@ -130,23 +130,9 @@
       background-color: #0f172a;
       border: 1px solid #334155;
       white-space: pre-line;
-      line-height: 1.7;
+      line-height: 1.72;
       font-size: 15px;
       margin-bottom: 14px;
-    }
-
-    .panel-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #60a5fa;
-      margin-bottom: 8px;
-    }
-
-    .dpi-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #34d399;
-      margin-bottom: 8px;
     }
   </style>
 </head>
@@ -166,18 +152,18 @@
 
       <div class="group">
         <label for="model-input">Telefon Modeli</label>
-        <input type="text" id="model-input" placeholder="Məsələn: Samsung A13, Redmi Note 12, iPhone 13..." />
+        <input type="text" id="model-input" placeholder="Məsələn: Samsung A13, Redmi Note 12, iPhone 13, Poco X5..." />
       </div>
 
       <div class="group">
         <label for="style-select">Oyun Rejimi / Stili</label>
         <select id="style-select">
-          <option value="One-Tap">One-Tap / Headshot</option>
-          <option value="Normal">Normal / Balanslı Oyun</option>
+          <option value="One-Tap">Pro Kombo (Yaxın + Orta + Uzaq Headshot / Sürüşkən Ekran)</option>
+          <option value="Normal">Pro Balanslı Kombo (Sabit Sprey + Headshot)</option>
         </select>
       </div>
 
-      <button type="button" class="submit-btn" id="calc-btn">Həssaslıq və Ayrı DPI Yarat</button>
+      <button type="button" class="submit-btn" id="calc-btn">Pro Kombo Ayarları və Ayrı DPI Yarat</button>
 
       <div class="output-wrapper" id="output-wrapper">
         <div class="panel-box" id="sens-box"></div>
@@ -194,7 +180,7 @@
       var total = 0;
       var i = 0;
       for (i = 0; i < clean.length; i++) {
-        total = (total + clean.charCodeAt(i) * (i + 11)) % 100000;
+        total = (total + clean.charCodeAt(i) * (i + 13)) % 100000;
       }
       return total;
     }
@@ -214,12 +200,12 @@
       var seed = getDeviceSeed(lower);
       var brand = "Android Cihaz";
       var tier = 0;
-      var tierLabel = "Orta Sinif";
+      var tierLabel = "Orta Sinif (90Hz / Standart Toxunuş)";
 
       if (lower.indexOf("iphone") !== -1 || lower.indexOf("ipad") !== -1) {
         brand = "Apple (iOS)";
         tier = 1;
-        tierLabel = "iOS Sürətli Ekran";
+        tierLabel = "iOS Yüksək Toxunuş Həssaslığı";
       } else if (lower.indexOf("samsung") !== -1 || lower.indexOf("galaxy") !== -1) {
         brand = "Samsung Galaxy";
       } else if (lower.indexOf("redmi") !== -1) {
@@ -253,7 +239,7 @@
           lower.indexOf("x7") !== -1
         ) {
           tier = 1;
-          tierLabel = "Yüksək Performans";
+          tierLabel = "Flaqman / Oyunçu (120Hz+ Sürüşkən Ekran)";
         } else if (
           lower.indexOf("a0") !== -1 ||
           lower.indexOf("a1") !== -1 ||
@@ -271,7 +257,7 @@
           lower.indexOf("12c") !== -1
         ) {
           tier = -1;
-          tierLabel = "Büdcə / Standart";
+          tierLabel = "Büdcə / Standart Ekran (Maksimum Sürüşkənlik Gücləndirilmiş)";
         }
       }
 
@@ -280,82 +266,94 @@
         tier: tier,
         tierLabel: tierLabel,
         seed: seed,
-        delta: (seed % 7) - 3
+        delta: (seed % 5) - 2
       };
     }
 
-    // DPI yalnız telefon modelinə uyğun ayrıca hesablanır
     function getStandaloneDpi(dev) {
       if (dev.brand === "Apple (iOS)") {
         return (
-          "DPI Bölməsi (Ayrı)\n" +
+          "DPI BÖLMƏSİ (AYRI — İSTƏYƏ BAĞLI)\n" +
           "Cihaz: " + dev.brand + "\n" +
-          "DPI Dəyəri: iOS cihazlarda DPI yoxdur (İstəyə görə ekran toxunuş sürətini artıra bilərsiniz)"
+          "DPI Dəyəri: iOS cihazlarda DPI ayarı olmur.\n" +
+          "Qeyd: Ayarlar > Toxunma (Touch) bölməsindən toxunuş sürətini 'Sürətli' (Fast) seçə bilərsiniz."
         );
       }
 
-      var base = 480;
+      var base = 510;
       if (dev.tier === -1) {
-        base = 525;
+        base = 560;
       } else if (dev.tier === 1) {
-        base = 440;
+        base = 465;
       }
 
-      var dpiValue = clampNum(base + ((dev.seed % 25) - 12), 380, 620);
+      var dpiValue = clampNum(base + ((dev.seed % 21) - 10), 400, 640);
 
       return (
-        "DPI Bölməsi (Ayrı — İstəyə Bağlı)\n" +
+        "DPI BÖLMƏSİ (AYRI — İSTƏYƏ BAĞLI)\n" +
         "Cihaz: " + dev.brand + " (" + dev.tierLabel + ")\n" +
-        "DPI Dəyəri: " + dpiValue + " DPI (Smallest Width: " + dpiValue + ")\n" +
-        "Qeyd: Bu DPI dəyəri yalnız cihaz profilinə əsasən ayrıca verilir; istəsəniz tətbiq edə, istəməsəniz tətbiq etmədən yalnız yuxarıdakı həssaslıq ayarlarını işlədə bilərsiniz."
+        "DPI Kodu (Smallest Width): " + dpiValue + "\n" +
+        "Qeyd: Bu DPI dəyəri yuxarıdakı həssaslıq ayarlarından tam ayrıdır. İstəsəniz Developer Options bölməsindən tətbiq edib ekranı daha da sürüşkən edə, istəməsəniz tətbiq etmədən yalnız yuxarıdakı pro kombo ayarları işlədə bilərsiniz."
       );
     }
 
     function buildSensitivityText(rawModel, dev, styleVal) {
       var isOneTap = styleVal === "One-Tap";
-      var headBoost = isOneTap ? 14 : 6;
+      var boost = isOneTap ? 6 : 0;
 
       if (activeGame === "Free Fire") {
-        var genBase = dev.tier === -1 ? 186 : (dev.tier === 1 ? 168 : 178);
-        var redBase = dev.tier === -1 ? 180 : (dev.tier === 1 ? 160 : 172);
-        var s2xBase = dev.tier === -1 ? 168 : (dev.tier === 1 ? 148 : 158);
-        var s4xBase = dev.tier === -1 ? 158 : (dev.tier === 1 ? 138 : 148);
-        var snipBase = dev.tier === -1 ? 108 : (dev.tier === 1 ? 88 : 98);
-        var freeBase = dev.tier === -1 ? 135 : (dev.tier === 1 ? 116 : 125);
-        var btnBase = dev.tier === -1 ? 53 : (dev.tier === 1 ? 46 : 49);
+        // Yaxın məsafə sürüşkənlik (General) + Orta məsafə (Red Dot / 2x) + Uzaq məsafə (4x / Snayper)
+        var genBase = dev.tier === -1 ? 194 : (dev.tier === 1 ? 182 : 189);
+        var redBase = dev.tier === -1 ? 190 : (dev.tier === 1 ? 176 : 184);
+        var s2xBase = dev.tier === -1 ? 184 : (dev.tier === 1 ? 168 : 176);
+        var s4xBase = dev.tier === -1 ? 176 : (dev.tier === 1 ? 160 : 168);
+        var snipBase = dev.tier === -1 ? 128 : (dev.tier === 1 ? 112 : 120);
+        var freeBase = dev.tier === -1 ? 156 : (dev.tier === 1 ? 140 : 148);
+        var btnBase = dev.tier === -1 ? 47 : (dev.tier === 1 ? 42 : 44);
 
         return (
-          "Həssaslıq Ayarları Bölməsi (Ayrı)\n" +
+          "PRO KOMBO HƏSSASLIQ AYARLARI (AYRI)\n" +
           "Oyun: Free Fire\n" +
-          "Cihaz: " + rawModel + " (" + dev.brand + " - " + dev.tierLabel + ")\n" +
-          "Rejim: " + (isOneTap ? "One-Tap / Güclü Headshot" : "Normal / Balanslı Güclü Aim") + "\n\n" +
-          "Ümumi (General): " + clampNum(genBase + dev.delta + headBoost, 130, 200) + "\n" +
-          "Qırmızı Nöqtə (Red Dot): " + clampNum(redBase + dev.delta + headBoost, 125, 200) + "\n" +
-          "2x Dürbün: " + clampNum(s2xBase + dev.delta + (isOneTap ? 10 : 4), 110, 200) + "\n" +
-          "4x Dürbün: " + clampNum(s4xBase + dev.delta + (isOneTap ? 9 : 4), 105, 200) + "\n" +
-          "Snayper Dürbünü: " + clampNum(snipBase + dev.delta + (isOneTap ? 7 : 3), 60, 170) + "\n" +
-          "Sərbəst Baxış (Free Look): " + clampNum(freeBase + dev.delta + (isOneTap ? 6 : 2), 80, 190) + "\n" +
-          "Atəş Düyməsi (Fire Button): " + clampNum(btnBase + ((dev.seed % 3) - 1) + (isOneTap ? 4 : 1), 40, 65) + "%"
+          "Cihaz: " + rawModel + " (" + dev.brand + ")\n" +
+          "Ekran Profili: " + dev.tierLabel + "\n" +
+          "Kombo Funksiyası: Yaxın One-Tap + Orta Red Dot/2x + Uzaq 4x Headshot\n\n" +
+          "Ümumi (General — Yaxın Məsafə & Sürüşkən Dönüş): " + clampNum(genBase + dev.delta + boost, 165, 200) + "\n" +
+          "Qırmızı Nöqtə (Red Dot — Orta Məsafə Baş Kilidi): " + clampNum(redBase + dev.delta + boost, 160, 200) + "\n" +
+          "2x Dürbün (Orta-Uzaq Sürüşkən Drag): " + clampNum(s2xBase + dev.delta + (isOneTap ? 5 : 0), 150, 200) + "\n" +
+          "4x Dürbün (Uzaq Məsafə Dəqiq Headshot): " + clampNum(s4xBase + dev.delta + (isOneTap ? 5 : 0), 145, 200) + "\n" +
+          "Snayper Dürbünü (AWM / M82B Sürətli Nişan): " + clampNum(snipBase + dev.delta + (isOneTap ? 4 : 0), 95, 165) + "\n" +
+          "Sərbəst Baxış (Free Look — 360° Sürüşkənlik): " + clampNum(freeBase + dev.delta, 120, 190) + "\n" +
+          "Atəş Düyməsi Ölçüsü (Fire Button — Sürətli Yuxarı Çəkmə): " + clampNum(btnBase + ((dev.seed % 3) - 1), 38, 52) + "%"
         );
       } else {
-        var camBase = dev.tier === -1 ? 132 : (dev.tier === 1 ? 168 : 150);
-        var adsBase = dev.tier === -1 ? 124 : (dev.tier === 1 ? 156 : 140);
-        var s3xBase = dev.tier === -1 ? 58 : (dev.tier === 1 ? 74 : 66);
-        var s6xBase = dev.tier === -1 ? 32 : (dev.tier === 1 ? 42 : 37);
-        var gyroTppBase = dev.tier === -1 ? 295 : (dev.tier === 1 ? 385 : 345);
-        var gyro3xBase = dev.tier === -1 ? 215 : (dev.tier === 1 ? 268 : 240);
+        // PUBG Mobile Pro Kombo: Yaxın hip-fire + Orta 3x + Uzaq 6x lazer sprey və headshot
+        var camTppBase = dev.tier === -1 ? 158 : (dev.tier === 1 ? 192 : 175);
+        var camFppBase = dev.tier === -1 ? 142 : (dev.tier === 1 ? 172 : 156);
+        var adsTppBase = dev.tier === -1 ? 146 : (dev.tier === 1 ? 178 : 162);
+        var redDotBase = dev.tier === -1 ? 68 : (dev.tier === 1 ? 82 : 75);
+        var s3xBase = dev.tier === -1 ? 44 : (dev.tier === 1 ? 56 : 50);
+        var s6xBase = dev.tier === -1 ? 24 : (dev.tier === 1 ? 32 : 28);
+        var gyroTppBase = dev.tier === -1 ? 335 : (dev.tier === 1 ? 395 : 368);
+        var gyroRedBase = dev.tier === -1 ? 310 : (dev.tier === 1 ? 375 : 345);
+        var gyro3xBase = dev.tier === -1 ? 245 : (dev.tier === 1 ? 295 : 270);
+        var gyro6xBase = dev.tier === -1 ? 115 : (dev.tier === 1 ? 145 : 130);
 
         return (
-          "Həssaslıq Ayarları Bölməsi (Ayrı)\n" +
+          "PRO KOMBO HƏSSASLIQ AYARLARI (AYRI)\n" +
           "Oyun: PUBG Mobile\n" +
-          "Cihaz: " + rawModel + " (" + dev.brand + " - " + dev.tierLabel + ")\n" +
-          "Rejim: " + (isOneTap ? "One-Tap / Güclü Headshot" : "Normal / Balanslı Güclü Aim") + "\n\n" +
-          "Kamera Həssaslığı (TPP): " + clampNum(camBase + dev.delta * 2 + (isOneTap ? 14 : 6), 95, 230) + "%\n" +
-          "ADS Həssaslığı (TPP): " + clampNum(adsBase + dev.delta * 2 + (isOneTap ? 12 : 5), 90, 220) + "%\n" +
-          "3x Dürbün (ADS): " + clampNum(s3xBase + dev.delta + (isOneTap ? 8 : 3), 30, 120) + "%\n" +
-          "6x Dürbün (ADS): " + clampNum(s6xBase + ((dev.seed % 3) - 1) + (isOneTap ? 5 : 2), 15, 75) + "%\n" +
-          "Gyroscope (TPP): " + clampNum(gyroTppBase + dev.delta * 4 + (isOneTap ? 15 : 5), 200, 400) + "%\n" +
-          "Gyroscope (3x): " + clampNum(gyro3xBase + dev.delta * 3 + (isOneTap ? 12 : 4), 120, 340) + "%"
+          "Cihaz: " + rawModel + " (" + dev.brand + ")\n" +
+          "Ekran Profili: " + dev.tierLabel + "\n" +
+          "Kombo Funksiyası: Yaxın Sürüşkən Dönüş + Orta 3x Lazer + Uzaq 6x Headshot\n\n" +
+          "Kamera TPP (Yaxın Məsafə Sürüşkən Baxış): " + clampNum(camTppBase + dev.delta * 2 + (isOneTap ? 8 : 0), 130, 240) + "%\n" +
+          "Kamera FPP (Yaxın Məsafə Refleks): " + clampNum(camFppBase + dev.delta * 2 + (isOneTap ? 6 : 0), 120, 220) + "%\n" +
+          "ADS TPP Dürbünsüz (Yaxın Baş Kilidi): " + clampNum(adsTppBase + dev.delta * 2 + (isOneTap ? 8 : 0), 120, 230) + "%\n" +
+          "Qırmızı Nöqtə / Holographic (ADS — Orta-Yaxın): " + clampNum(redDotBase + dev.delta + (isOneTap ? 5 : 0), 50, 105) + "%\n" +
+          "3x Dürbün (ADS — Orta Məsafə Lazer Sprey): " + clampNum(s3xBase + dev.delta + (isOneTap ? 4 : 0), 32, 75) + "%\n" +
+          "6x Dürbün (ADS — Uzaq Məsafə Sabit Headshot): " + clampNum(s6xBase + ((dev.seed % 3) - 1) + (isOneTap ? 3 : 0), 16, 48) + "%\n" +
+          "Gyroscope TPP (Yaxın Sürətli Nişan): " + clampNum(gyroTppBase + dev.delta * 3 + (isOneTap ? 10 : 0), 280, 400) + "%\n" +
+          "Gyroscope Red Dot (Orta-Yaxın Baş Kilidi): " + clampNum(gyroRedBase + dev.delta * 3 + (isOneTap ? 10 : 0), 260, 400) + "%\n" +
+          "Gyroscope 3x (Orta Məsafə Lazer): " + clampNum(gyro3xBase + dev.delta * 2 + (isOneTap ? 8 : 0), 200, 340) + "%\n" +
+          "Gyroscope 6x (Uzaq Məsafə Dəqiqlik): " + clampNum(gyro6xBase + dev.delta * 2 + (isOneTap ? 6 : 0), 90, 180) + "%"
         );
       }
     }
