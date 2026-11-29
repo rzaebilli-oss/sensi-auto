@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SensiPro Operator Paneli</title>
+  <title>SensiPro Operator Paneli — FF + PUBG Kombo</title>
   <style>
     * {
       box-sizing: border-box;
@@ -20,7 +20,7 @@
     }
 
     .container {
-      max-width: 840px;
+      max-width: 880px;
       margin: 0 auto;
     }
 
@@ -69,7 +69,7 @@
       border: 1px solid #1e293b;
       background-color: #0f172a;
       color: #94a3b8;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -120,7 +120,7 @@
     }
 
     .output-wrapper {
-      margin-top: 20px;
+      margin-top: 22px;
       display: none;
     }
 
@@ -134,6 +134,10 @@
       font-size: 15px;
       margin-bottom: 14px;
     }
+
+    .dpi-box {
+      border-color: #059669;
+    }
   </style>
 </head>
 <body>
@@ -142,12 +146,13 @@
       <h1>SensiPro Operator Paneli</h1>
     </div>
 
-    <div class="badge" id="status-badge">Sistem Aktivdir - Oyun: Free Fire</div>
+    <div class="badge" id="status-badge">Sistem Aktivdir • Rejim: Free Fire + PUBG Mobile Birgə Kombo</div>
 
     <div class="card">
       <div class="tabs">
-        <button type="button" class="tab-btn active" id="tab-ff">Free Fire</button>
-        <button type="button" class="tab-btn" id="tab-pubg">PUBG Mobile</button>
+        <button type="button" class="tab-btn active" id="tab-both">Free Fire + PUBG (Birgə)</button>
+        <button type="button" class="tab-btn" id="tab-ff">Yalnız Free Fire</button>
+        <button type="button" class="tab-btn" id="tab-pubg">Yalnız PUBG Mobile</button>
       </div>
 
       <div class="group">
@@ -156,31 +161,32 @@
       </div>
 
       <div class="group">
-        <label for="style-select">Oyun Rejimi / Stili</label>
+        <label for="style-select">Kombo Profili</label>
         <select id="style-select">
-          <option value="One-Tap">Pro Kombo (Yaxın + Orta + Uzaq Headshot / Sürüşkən Ekran)</option>
-          <option value="Normal">Pro Balanslı Kombo (Sabit Sprey + Headshot)</option>
+          <option value="One-Tap">Pro Kombo (Yaxın + Orta + Uzaq Baş / Sürüşkən Ekran)</option>
+          <option value="Normal">Pro Balanslı Kombo (Bütün Silahlar Baş + Sprey)</option>
         </select>
       </div>
 
-      <button type="button" class="submit-btn" id="calc-btn">Pro Kombo Ayarları və Ayrı DPI Yarat</button>
+      <button type="button" class="submit-btn" id="calc-btn">Kombo Həssaslıq və Ayrı DPI Yarat</button>
 
       <div class="output-wrapper" id="output-wrapper">
-        <div class="panel-box" id="sens-box"></div>
-        <div class="panel-box" id="dpi-box"></div>
+        <div class="panel-box" id="ff-box"></div>
+        <div class="panel-box" id="pubg-box"></div>
+        <div class="panel-box dpi-box" id="dpi-box"></div>
       </div>
     </div>
   </div>
 
   <script>
-    var activeGame = "Free Fire";
+    var viewMode = "BOTH";
 
     function getDeviceSeed(text) {
       var clean = text.toLowerCase().replace(/\s+/g, " ").trim();
       var total = 0;
       var i = 0;
       for (i = 0; i < clean.length; i++) {
-        total = (total + clean.charCodeAt(i) * (i + 13)) % 100000;
+        total = (total + clean.charCodeAt(i) * (i + 19)) % 100000;
       }
       return total;
     }
@@ -200,7 +206,7 @@
       var seed = getDeviceSeed(lower);
       var brand = "Android Cihaz";
       var tier = 0;
-      var tierLabel = "Orta Sinif (90Hz / Standart Toxunuş)";
+      var tierLabel = "Orta Sinif (Sürüşkən Ekran Profili)";
 
       if (lower.indexOf("iphone") !== -1 || lower.indexOf("ipad") !== -1) {
         brand = "Apple (iOS)";
@@ -239,7 +245,7 @@
           lower.indexOf("x7") !== -1
         ) {
           tier = 1;
-          tierLabel = "Flaqman / Oyunçu (120Hz+ Sürüşkən Ekran)";
+          tierLabel = "Flaqman / Oyunçu (Yüksək Hz Sürüşkən Ekran)";
         } else if (
           lower.indexOf("a0") !== -1 ||
           lower.indexOf("a1") !== -1 ||
@@ -257,7 +263,7 @@
           lower.indexOf("12c") !== -1
         ) {
           tier = -1;
-          tierLabel = "Büdcə / Standart Ekran (Maksimum Sürüşkənlik Gücləndirilmiş)";
+          tierLabel = "Büdcə / Standart Ekran (Sürüşkənlik Gücləndirilmiş)";
         }
       }
 
@@ -270,149 +276,165 @@
       };
     }
 
-    function getStandaloneDpi(dev) {
+    function buildFreeFireCombo(rawModel, dev, isOneTap) {
+      var boost = isOneTap ? 8 : 2;
+      var genBase = dev.tier === -1 ? 196 : (dev.tier === 1 ? 186 : 192);
+      var redBase = dev.tier === -1 ? 192 : (dev.tier === 1 ? 180 : 187);
+      var s2xBase = dev.tier === -1 ? 186 : (dev.tier === 1 ? 172 : 179);
+      var s4xBase = dev.tier === -1 ? 178 : (dev.tier === 1 ? 164 : 171);
+      var snipBase = dev.tier === -1 ? 136 : (dev.tier === 1 ? 118 : 127);
+      var freeBase = dev.tier === -1 ? 160 : (dev.tier === 1 ? 145 : 152);
+      var btnBase = dev.tier === -1 ? 45 : (dev.tier === 1 ? 40 : 42);
+
+      return (
+        "FREE FIRE KOMBO AYARLARI (YAXIN + ORTA + UZAQ BAŞ)\n" +
+        "Cihaz: " + rawModel + " (" + dev.brand + " • " + dev.tierLabel + ")\n\n" +
+        "Ümumi (General — Yaxın Məsafə & Sürüşkən Dönüş): " + clampNum(genBase + dev.delta + boost, 175, 200) + "\n" +
+        "Qırmızı Nöqtə (Red Dot — SMG & Yaxın/Orta Baş): " + clampNum(redBase + dev.delta + boost, 170, 200) + "\n" +
+        "2x Dürbün (Orta Məsafə Sürüşkən Drag): " + clampNum(s2xBase + dev.delta + (isOneTap ? 6 : 2), 160, 200) + "\n" +
+        "4x Dürbün (Uzaq Məsafə Dəqiq Baş): " + clampNum(s4xBase + dev.delta + (isOneTap ? 6 : 2), 150, 200) + "\n" +
+        "Snayper Dürbünü (Uzaq Məsafə Sürətli Nişan): " + clampNum(snipBase + dev.delta + (isOneTap ? 6 : 2), 105, 175) + "\n" +
+        "Sərbəst Baxış (Free Look — Sürüşkənlik): " + clampNum(freeBase + dev.delta, 130, 195) + "\n" +
+        "Atəş Düyməsi (Fire Button — Yuxarı Drag): " + clampNum(btnBase + ((dev.seed % 3) - 1), 36, 48) + "%"
+      );
+    }
+
+    function buildPubgCombo(rawModel, dev, isOneTap) {
+      var camTppBase = dev.tier === -1 ? 168 : (dev.tier === 1 ? 205 : 186);
+      var camFppBase = dev.tier === -1 ? 152 : (dev.tier === 1 ? 185 : 168);
+      var adsTppBase = dev.tier === -1 ? 156 : (dev.tier === 1 ? 190 : 172);
+      var redDotBase = dev.tier === -1 ? 74 : (dev.tier === 1 ? 88 : 81);
+      var s3xBase = dev.tier === -1 ? 48 : (dev.tier === 1 ? 60 : 54);
+      var s6xBase = dev.tier === -1 ? 26 : (dev.tier === 1 ? 35 : 30);
+      var gyroTppBase = dev.tier === -1 ? 350 : (dev.tier === 1 ? 400 : 378);
+      var gyroRedBase = dev.tier === -1 ? 325 : (dev.tier === 1 ? 388 : 358);
+      var gyro3xBase = dev.tier === -1 ? 260 : (dev.tier === 1 ? 310 : 285);
+      var gyro6xBase = dev.tier === -1 ? 125 : (dev.tier === 1 ? 155 : 140);
+
+      return (
+        "PUBG MOBILE KOMBO AYARLARI (YAXIN + ORTA + UZAQ BAŞ)\n" +
+        "Cihaz: " + rawModel + " (" + dev.brand + " • " + dev.tierLabel + ")\n\n" +
+        "Kamera TPP (Yaxın Sürüşkən Dönüş): " + clampNum(camTppBase + dev.delta * 2 + (isOneTap ? 10 : 3), 140, 250) + "%\n" +
+        "Kamera FPP (Yaxın Refleks): " + clampNum(camFppBase + dev.delta * 2 + (isOneTap ? 8 : 2), 130, 230) + "%\n" +
+        "ADS TPP Dürbünsüz (Yaxın Baş Kilidi): " + clampNum(adsTppBase + dev.delta * 2 + (isOneTap ? 10 : 3), 130, 240) + "%\n" +
+        "Qırmızı Nöqtə / Holographic (ADS — SMG & AR Baş): " + clampNum(redDotBase + dev.delta + (isOneTap ? 6 : 2), 55, 115) + "%\n" +
+        "3x Dürbün (ADS — Orta Məsafə): " + clampNum(s3xBase + dev.delta + (isOneTap ? 5 : 2), 36, 82) + "%\n" +
+        "6x Dürbün (ADS — Uzaq Məsafə): " + clampNum(s6xBase + ((dev.seed % 3) - 1) + (isOneTap ? 4 : 1), 18, 52) + "%\n" +
+        "Gyroscope TPP (Yaxın Sürətli Nişan): " + clampNum(gyroTppBase + dev.delta * 3 + (isOneTap ? 12 : 4), 300, 400) + "%\n" +
+        "Gyroscope Red Dot (Yaxın-Orta Baş): " + clampNum(gyroRedBase + dev.delta * 3 + (isOneTap ? 12 : 4), 280, 400) + "%\n" +
+        "Gyroscope 3x (Orta Məsafə): " + clampNum(gyro3xBase + dev.delta * 2 + (isOneTap ? 10 : 3), 220, 350) + "%\n" +
+        "Gyroscope 6x (Uzaq Məsafə): " + clampNum(gyro6xBase + dev.delta * 2 + (isOneTap ? 8 : 2), 100, 190) + "%"
+      );
+    }
+
+    function buildStandaloneDpi(dev) {
       if (dev.brand === "Apple (iOS)") {
         return (
           "DPI BÖLMƏSİ (AYRI — İSTƏYƏ BAĞLI)\n" +
           "Cihaz: " + dev.brand + "\n" +
-          "DPI Dəyəri: iOS cihazlarda DPI ayarı olmur.\n" +
-          "Qeyd: Ayarlar > Toxunma (Touch) bölməsindən toxunuş sürətini 'Sürətli' (Fast) seçə bilərsiniz."
+          "DPI Dəyəri: iOS-da DPI yoxdur.\n" +
+          "Qeyd: İstəsəniz Ayarlar > Toxunma bölməsindən toxunuş sürətini Sürətli edin, istəməsəniz dəyişmədən yalnız yuxarıdakı həssaslıq ayarlarını işlədin."
         );
       }
 
-      var base = 510;
+      var base = 520;
       if (dev.tier === -1) {
-        base = 560;
+        base = 575;
       } else if (dev.tier === 1) {
-        base = 465;
+        base = 470;
       }
 
-      var dpiValue = clampNum(base + ((dev.seed % 21) - 10), 400, 640);
+      var dpiValue = clampNum(base + ((dev.seed % 21) - 10), 410, 650);
 
       return (
         "DPI BÖLMƏSİ (AYRI — İSTƏYƏ BAĞLI)\n" +
         "Cihaz: " + dev.brand + " (" + dev.tierLabel + ")\n" +
         "DPI Kodu (Smallest Width): " + dpiValue + "\n" +
-        "Qeyd: Bu DPI dəyəri yuxarıdakı həssaslıq ayarlarından tam ayrıdır. İstəsəniz Developer Options bölməsindən tətbiq edib ekranı daha da sürüşkən edə, istəməsəniz tətbiq etmədən yalnız yuxarıdakı pro kombo ayarları işlədə bilərsiniz."
+        "Qeyd: Bu DPI dəyəri həssaslıq ayarlarından tam ayrıdır. İstəsəniz tətbiq edib ekranı daha da sürüşkən edə, istəməsəniz DPI vermədən yalnız həssaslıq ayarlarını tətbiq edə bilərsiniz."
       );
     }
 
-    function buildSensitivityText(rawModel, dev, styleVal) {
-      var isOneTap = styleVal === "One-Tap";
-      var boost = isOneTap ? 6 : 0;
-
-      if (activeGame === "Free Fire") {
-        // Yaxın məsafə sürüşkənlik (General) + Orta məsafə (Red Dot / 2x) + Uzaq məsafə (4x / Snayper)
-        var genBase = dev.tier === -1 ? 194 : (dev.tier === 1 ? 182 : 189);
-        var redBase = dev.tier === -1 ? 190 : (dev.tier === 1 ? 176 : 184);
-        var s2xBase = dev.tier === -1 ? 184 : (dev.tier === 1 ? 168 : 176);
-        var s4xBase = dev.tier === -1 ? 176 : (dev.tier === 1 ? 160 : 168);
-        var snipBase = dev.tier === -1 ? 128 : (dev.tier === 1 ? 112 : 120);
-        var freeBase = dev.tier === -1 ? 156 : (dev.tier === 1 ? 140 : 148);
-        var btnBase = dev.tier === -1 ? 47 : (dev.tier === 1 ? 42 : 44);
-
-        return (
-          "PRO KOMBO HƏSSASLIQ AYARLARI (AYRI)\n" +
-          "Oyun: Free Fire\n" +
-          "Cihaz: " + rawModel + " (" + dev.brand + ")\n" +
-          "Ekran Profili: " + dev.tierLabel + "\n" +
-          "Kombo Funksiyası: Yaxın One-Tap + Orta Red Dot/2x + Uzaq 4x Headshot\n\n" +
-          "Ümumi (General — Yaxın Məsafə & Sürüşkən Dönüş): " + clampNum(genBase + dev.delta + boost, 165, 200) + "\n" +
-          "Qırmızı Nöqtə (Red Dot — Orta Məsafə Baş Kilidi): " + clampNum(redBase + dev.delta + boost, 160, 200) + "\n" +
-          "2x Dürbün (Orta-Uzaq Sürüşkən Drag): " + clampNum(s2xBase + dev.delta + (isOneTap ? 5 : 0), 150, 200) + "\n" +
-          "4x Dürbün (Uzaq Məsafə Dəqiq Headshot): " + clampNum(s4xBase + dev.delta + (isOneTap ? 5 : 0), 145, 200) + "\n" +
-          "Snayper Dürbünü (AWM / M82B Sürətli Nişan): " + clampNum(snipBase + dev.delta + (isOneTap ? 4 : 0), 95, 165) + "\n" +
-          "Sərbəst Baxış (Free Look — 360° Sürüşkənlik): " + clampNum(freeBase + dev.delta, 120, 190) + "\n" +
-          "Atəş Düyməsi Ölçüsü (Fire Button — Sürətli Yuxarı Çəkmə): " + clampNum(btnBase + ((dev.seed % 3) - 1), 38, 52) + "%"
-        );
-      } else {
-        // PUBG Mobile Pro Kombo: Yaxın hip-fire + Orta 3x + Uzaq 6x lazer sprey və headshot
-        var camTppBase = dev.tier === -1 ? 158 : (dev.tier === 1 ? 192 : 175);
-        var camFppBase = dev.tier === -1 ? 142 : (dev.tier === 1 ? 172 : 156);
-        var adsTppBase = dev.tier === -1 ? 146 : (dev.tier === 1 ? 178 : 162);
-        var redDotBase = dev.tier === -1 ? 68 : (dev.tier === 1 ? 82 : 75);
-        var s3xBase = dev.tier === -1 ? 44 : (dev.tier === 1 ? 56 : 50);
-        var s6xBase = dev.tier === -1 ? 24 : (dev.tier === 1 ? 32 : 28);
-        var gyroTppBase = dev.tier === -1 ? 335 : (dev.tier === 1 ? 395 : 368);
-        var gyroRedBase = dev.tier === -1 ? 310 : (dev.tier === 1 ? 375 : 345);
-        var gyro3xBase = dev.tier === -1 ? 245 : (dev.tier === 1 ? 295 : 270);
-        var gyro6xBase = dev.tier === -1 ? 115 : (dev.tier === 1 ? 145 : 130);
-
-        return (
-          "PRO KOMBO HƏSSASLIQ AYARLARI (AYRI)\n" +
-          "Oyun: PUBG Mobile\n" +
-          "Cihaz: " + rawModel + " (" + dev.brand + ")\n" +
-          "Ekran Profili: " + dev.tierLabel + "\n" +
-          "Kombo Funksiyası: Yaxın Sürüşkən Dönüş + Orta 3x Lazer + Uzaq 6x Headshot\n\n" +
-          "Kamera TPP (Yaxın Məsafə Sürüşkən Baxış): " + clampNum(camTppBase + dev.delta * 2 + (isOneTap ? 8 : 0), 130, 240) + "%\n" +
-          "Kamera FPP (Yaxın Məsafə Refleks): " + clampNum(camFppBase + dev.delta * 2 + (isOneTap ? 6 : 0), 120, 220) + "%\n" +
-          "ADS TPP Dürbünsüz (Yaxın Baş Kilidi): " + clampNum(adsTppBase + dev.delta * 2 + (isOneTap ? 8 : 0), 120, 230) + "%\n" +
-          "Qırmızı Nöqtə / Holographic (ADS — Orta-Yaxın): " + clampNum(redDotBase + dev.delta + (isOneTap ? 5 : 0), 50, 105) + "%\n" +
-          "3x Dürbün (ADS — Orta Məsafə Lazer Sprey): " + clampNum(s3xBase + dev.delta + (isOneTap ? 4 : 0), 32, 75) + "%\n" +
-          "6x Dürbün (ADS — Uzaq Məsafə Sabit Headshot): " + clampNum(s6xBase + ((dev.seed % 3) - 1) + (isOneTap ? 3 : 0), 16, 48) + "%\n" +
-          "Gyroscope TPP (Yaxın Sürətli Nişan): " + clampNum(gyroTppBase + dev.delta * 3 + (isOneTap ? 10 : 0), 280, 400) + "%\n" +
-          "Gyroscope Red Dot (Orta-Yaxın Baş Kilidi): " + clampNum(gyroRedBase + dev.delta * 3 + (isOneTap ? 10 : 0), 260, 400) + "%\n" +
-          "Gyroscope 3x (Orta Məsafə Lazer): " + clampNum(gyro3xBase + dev.delta * 2 + (isOneTap ? 8 : 0), 200, 340) + "%\n" +
-          "Gyroscope 6x (Uzaq Məsafə Dəqiqlik): " + clampNum(gyro6xBase + dev.delta * 2 + (isOneTap ? 6 : 0), 90, 180) + "%"
-        );
-      }
-    }
-
-    function runCalculation(isSilent) {
+    function runComboCalculation(isSilent) {
       var modelEl = document.getElementById("model-input");
       var styleEl = document.getElementById("style-select");
       var wrapEl = document.getElementById("output-wrapper");
-      var sensBox = document.getElementById("sens-box");
+      var ffBox = document.getElementById("ff-box");
+      var pubgBox = document.getElementById("pubg-box");
       var dpiBox = document.getElementById("dpi-box");
 
       var rawModel = modelEl.value.trim();
-      var styleVal = styleEl.value;
+      var isOneTap = styleEl.value === "One-Tap";
 
       if (!rawModel) {
         if (!isSilent) {
           wrapEl.style.display = "block";
-          sensBox.textContent = "Zəhmət olmasa telefon modelini daxil edin.";
-          dpiBox.textContent = "";
+          ffBox.style.display = "block";
+          pubgBox.style.display = "none";
+          dpiBox.style.display = "none";
+          ffBox.textContent = "Zəhmət olmasa telefon modelini daxil edin.";
         }
         return;
       }
 
       var dev = parseDevice(rawModel);
       wrapEl.style.display = "block";
-      sensBox.textContent = buildSensitivityText(rawModel, dev, styleVal);
-      dpiBox.textContent = getStandaloneDpi(dev);
-    }
 
-    function selectGameMode(gameName) {
-      activeGame = gameName;
-      var ffBtn = document.getElementById("tab-ff");
-      var pubgBtn = document.getElementById("tab-pubg");
-      var badgeEl = document.getElementById("status-badge");
-
-      if (gameName === "Free Fire") {
-        ffBtn.className = "tab-btn active";
-        pubgBtn.className = "tab-btn";
+      if (viewMode === "BOTH") {
+        ffBox.style.display = "block";
+        pubgBox.style.display = "block";
+        ffBox.textContent = buildFreeFireCombo(rawModel, dev, isOneTap);
+        pubgBox.textContent = buildPubgCombo(rawModel, dev, isOneTap);
+      } else if (viewMode === "FF") {
+        ffBox.style.display = "block";
+        pubgBox.style.display = "none";
+        ffBox.textContent = buildFreeFireCombo(rawModel, dev, isOneTap);
       } else {
-        ffBtn.className = "tab-btn";
-        pubgBtn.className = "tab-btn active";
+        ffBox.style.display = "none";
+        pubgBox.style.display = "block";
+        pubgBox.textContent = buildPubgCombo(rawModel, dev, isOneTap);
       }
 
-      badgeEl.textContent = "Sistem Aktivdir - Oyun: " + gameName;
-      runCalculation(true);
+      dpiBox.style.display = "block";
+      dpiBox.textContent = buildStandaloneDpi(dev);
+    }
+
+    function selectMode(mode) {
+      viewMode = mode;
+      var btnBoth = document.getElementById("tab-both");
+      var btnFf = document.getElementById("tab-ff");
+      var btnPubg = document.getElementById("tab-pubg");
+      var badge = document.getElementById("status-badge");
+
+      btnBoth.className = mode === "BOTH" ? "tab-btn active" : "tab-btn";
+      btnFf.className = mode === "FF" ? "tab-btn active" : "tab-btn";
+      btnPubg.className = mode === "PUBG" ? "tab-btn active" : "tab-btn";
+
+      if (mode === "BOTH") {
+        badge.textContent = "Sistem Aktivdir • Rejim: Free Fire + PUBG Mobile Birgə Kombo";
+      } else if (mode === "FF") {
+        badge.textContent = "Sistem Aktivdir • Rejim: Yalnız Free Fire";
+      } else {
+        badge.textContent = "Sistem Aktivdir • Rejim: Yalnız PUBG Mobile";
+      }
+
+      runComboCalculation(true);
     }
 
     window.onload = function () {
+      document.getElementById("tab-both").onclick = function () {
+        selectMode("BOTH");
+      };
       document.getElementById("tab-ff").onclick = function () {
-        selectGameMode("Free Fire");
+        selectMode("FF");
       };
       document.getElementById("tab-pubg").onclick = function () {
-        selectGameMode("PUBG Mobile");
+        selectMode("PUBG");
       };
       document.getElementById("calc-btn").onclick = function () {
-        runCalculation(false);
+        runComboCalculation(false);
       };
       document.getElementById("style-select").onchange = function () {
-        runCalculation(true);
+        runComboCalculation(true);
       };
     };
   </script>
