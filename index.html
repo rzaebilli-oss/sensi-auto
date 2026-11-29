@@ -164,7 +164,7 @@
     </header>
 
     <div class="status-bar">
-      <div class="badge">Sistem Aktivdir</div>
+      <div class="badge">Sistem Aktivdir — Bütün Cihazlar + DPI</div>
     </div>
 
     <div class="main-card">
@@ -174,8 +174,8 @@
       </div>
 
       <div class="form-group">
-        <label for="device-model">Müştərinin Telefon Modeli</label>
-        <input type="text" id="device-model" placeholder="Məsələn: Samsung A13, Redmi Note 12..." />
+        <label for="device-model">Müştərinin Telefon Modeli (İstənilən marka və model)</label>
+        <input type="text" id="device-model" placeholder="Məsələn: Samsung A13, Redmi Note 12, iPhone 13, Poco X5..." />
       </div>
 
       <div class="form-group">
@@ -186,7 +186,7 @@
         </select>
       </div>
 
-      <button type="button" class="submit-btn" onclick="generateSettings()">Həssaslıq Ayarlarını Yarat</button>
+      <button type="button" class="submit-btn" onclick="generateSettings()">Həssaslıq və DPI Yarat</button>
 
       <div id="result-box"></div>
     </div>
@@ -201,16 +201,117 @@
       document.getElementById('btn-pubg').classList.toggle('active', game === 'PUBG Mobile');
     }
 
-    function hashDevice(str) {
-      let hash = 0;
+    function modelHash(str) {
+      let h = 2166136261;
       for (let i = 0; i < str.length; i++) {
-        hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
       }
-      return hash;
+      return h >>> 0;
     }
 
-    function rangeVal(seed, min, max) {
-      return min + (seed % (max - min + 1));
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, Math.round(val)));
+    }
+
+    function analyzeUniversalDevice(rawModel) {
+      const m = rawModel.toLowerCase().replace(/\s+/g, ' ').trim();
+      const seed = modelHash(m);
+
+      let brand = 'Android Cihaz';
+      if (m.includes('iphone') || m.includes('ipad')) brand = 'Apple (iOS)';
+      else if (m.includes('samsung') || m.includes('galaxy')) brand = 'Samsung Galaxy';
+      else if (m.includes('redmi')) brand = 'Xiaomi Redmi';
+      else if (m.includes('poco')) brand = 'Xiaomi POCO';
+      else if (m.includes('xiaomi') || m.includes('mi ')) brand = 'Xiaomi';
+      else if (m.includes('realme')) brand = 'Realme';
+      else if (m.includes('tecno')) brand = 'Tecno';
+      else if (m.includes('infinix')) brand = 'Infinix';
+      else if (m.includes('huawei') || m.includes('honor')) brand = 'Huawei / Honor';
+      else if (m.includes('oppo') || m.includes('oneplus') || m.includes('vivo')) brand = 'Oppo / OnePlus / Vivo';
+
+      let level = 0;
+      let categoryLabel = 'Orta Sinif';
+
+      const isHigh =
+        m.includes('pro') || m.includes('ultra') || m.includes('plus') || m.includes('+') ||
+        m.includes('max') || m.includes('gt') || m.includes('rog') || m.includes('redmagic') ||
+        m.includes('s21') || m.includes('s22') || m.includes('s23') || m.includes('s24') || m.includes('s25') ||
+        m.includes('f3') || m.includes('f4') || m.includes('f5') || m.includes('f6') || m.includes('x6') || m.includes('x7') ||
+        m.includes('13') || m.includes('14') || m.includes('15') || m.includes('16') || m.includes('17');
+
+      const isBudget =
+        m.includes('a0') || m.includes('a1') || m.includes('a2') || m.includes('a03') || m.includes('a04') || m.includes('a05') ||
+        m.includes('c1') || m.includes('c2') || m.includes('c3') || m.includes('c5') || m.includes('c6') ||
+        m.includes('hot') || m.includes('smart') || m.includes('pop') || m.includes('spark') ||
+        m.includes('y0') || m.includes('y1') || m.includes('y2') || m.includes('9a') || m.includes('9c') || m.includes('10a') || m.includes('12c');
+
+      if (m.includes('iphone') || m.includes('ipad')) {
+        categoryLabel = 'iOS Ekran Cavabdehliyi';
+        level = (m.includes('13') || m.includes('14') || m.includes('15') || m.includes('16') || m.includes('pro')) ? 1 : 0;
+      } else if (isHigh && !isBudget) {
+        level = 1;
+        categoryLabel = 'Yüksək Performans / Sürətli Ekran';
+      } else if (isBudget) {
+        level = -1;
+        categoryLabel = 'Büdcə / Standart Ekran';
+      }
+
+      const jitter = (seed % 7) - 3;
+
+      const ffBaseGen = level === -1 ? 184 : (level === 1 ? 160 : 173);
+      const ffBaseRed = level === -1 ? 176 : (level === 1 ? 152 : 165);
+      const ffBase2x = level === -1 ? 164 : (level === 1 ? 142 : 155);
+      const ffBase4x = level === -1 ? 154 : (level === 1 ? 132 : 145);
+      const ffBaseSnip = level === -1 ? 104 : (level === 1 ? 84 : 94);
+      const ffBaseFree = level === -1 ? 130 : (level === 1 ? 112 : 121);
+      const ffBaseBtn = level === -1 ? 51 : (level === 1 ? 44 : 48);
+
+      const pubgBaseCam = level === -1 ? 122 : (level === 1 ? 154 : 138);
+      const pubgBaseAds = level === -1 ? 114 : (level === 1 ? 142 : 128);
+      const pubgBase3x = level === -1 ? 52 : (level === 1 ? 67 : 60);
+      const pubgBase6x = level === -1 ? 28 : (level === 1 ? 37 : 33);
+      const pubgBaseGyroTpp = level === -1 ? 270 : (level === 1 ? 370 : 325);
+      const pubgBaseGyro3x = level === -1 ? 195 : (level === 1 ? 248 : 222);
+
+      return {
+        brand,
+        categoryLabel,
+        seed,
+        jitter,
+        level,
+        ff: {
+          gen: ffBaseGen + jitter,
+          red: ffBaseRed + jitter,
+          s2x: ffBase2x + jitter,
+          s4x: ffBase4x + jitter,
+          snip: ffBaseSnip + jitter,
+          free: ffBaseFree + jitter,
+          btn: ffBaseBtn + ((seed % 3) - 1)
+        },
+        pubg: {
+          camTpp: pubgBaseCam + jitter * 2,
+          adsTpp: pubgBaseAds + jitter * 2,
+          s3x: pubgBase3x + jitter,
+          s6x: pubgBase6x + ((seed % 3) - 1),
+          gyroTpp: pubgBaseGyroTpp + jitter * 4,
+          gyro3x: pubgBaseGyro3x + jitter * 3
+        }
+      };
+    }
+
+    function getExactDpi(dev, isOneTap, isPubg) {
+      if (dev.brand === 'Apple (iOS)') {
+        return 'Yoxdur (iOS-da DPI tənzimləməsi olmur — Toxunma sürəti: Standart)';
+      }
+
+      const baseDpi = dev.level === -1 ? 510 : (dev.level === 1 ? 430 : 470);
+      const styleShift = isOneTap ? 35 : -15;
+      const gameShift = isPubg ? -20 : 0;
+      const modelOffset = (dev.seed % 25) - 12;
+      const dpiValue = clamp(baseDpi + styleShift + gameShift + modelOffset, 360, 600);
+
+      return ${dpiValue} DPI (Smallest Width: ${dpiValue});
     }
 
     function generateSettings() {
@@ -224,33 +325,52 @@
         return;
       }
 
-      const seed = hashDevice(rawModel.toLowerCase() + '|' + selectedGame + '|' + style);
-      const boost = style === 'One-Tap' ? 10 : 0;
+      const dev = analyzeUniversalDevice(rawModel);
+      const isOneTap = style === 'One-Tap';
       let output = '';
 
       if (selectedGame === 'Free Fire') {
+        const gen = clamp(dev.ff.gen + (isOneTap ? 8 : -6), 120, 200);
+        const red = clamp(dev.ff.red + (isOneTap ? 8 : -6), 115, 200);
+        const s2x = clamp(dev.ff.s2x + (isOneTap ? 6 : -5), 100, 200);
+        const s4x = clamp(dev.ff.s4x + (isOneTap ? 5 : -5), 95, 200);
+        const snip = clamp(dev.ff.snip + (isOneTap ? 4 : -4), 50, 160);
+        const free = clamp(dev.ff.free + (isOneTap ? 4 : -4), 70, 180);
+        const btn = clamp(dev.ff.btn + (isOneTap ? 3 : -2), 38, 62);
+        const dpiCode = getExactDpi(dev, isOneTap, false);
+
         output =
-          'Oyun: Free Fire\n' +
-          'Cihaz: ' + rawModel + '\n' +
-          'Rejim: ' + style + '\n\n' +
-          'Ümumi (General): ' + Math.min(200, rangeVal(seed + 1, 145, 190) + boost) + '\n' +
-          'Qırmızı Nöqtə (Red Dot): ' + Math.min(200, rangeVal(seed + 2, 135, 185) + boost) + '\n' +
-          '2x Dürbün: ' + Math.min(200, rangeVal(seed + 3, 120, 175) + boost) + '\n' +
-          '4x Dürbün: ' + Math.min(200, rangeVal(seed + 4, 115, 170) + boost) + '\n' +
-          'Snayper Dürbünü: ' + Math.min(200, rangeVal(seed + 5, 65, 120)) + '\n' +
-          'Sərbəst Baxış: ' + Math.min(200, rangeVal(seed + 6, 90, 150)) + '\n' +
-          'Atəş Düyməsi: ' + rangeVal(seed + 7, 42, 58) + '%';
+          Oyun: Free Fire\n +
+          Cihaz: ${rawModel} (${dev.brand} • ${dev.categoryLabel})\n +
+          Rejim: ${isOneTap ? 'One-Tap / Headshot' : 'Normal / Balanslı Oyun'}\n +
+          DPI Kodu: ${dpiCode}\n\n +
+          Ümumi (General): ${gen}\n +
+          Qırmızı Nöqtə (Red Dot): ${red}\n +
+          2x Dürbün: ${s2x}\n +
+          4x Dürbün: ${s4x}\n +
+          Snayper Dürbünü: ${snip}\n +
+          Sərbəst Baxış (Free Look): ${free}\n +
+          Atəş Düyməsi (Fire Button): ${btn}%;
       } else {
+        const camTpp = clamp(dev.pubg.camTpp + (isOneTap ? 10 : -5), 85, 220);
+        const adsTpp = clamp(dev.pubg.adsTpp + (isOneTap ? 8 : -5), 80, 210);
+        const s3x = clamp(dev.pubg.s3x + (isOneTap ? 5 : -4), 25, 110);
+        const s6x = clamp(dev.pubg.s6x + (isOneTap ? 3 : -3), 12, 70);
+        const gyroTpp = clamp(dev.pubg.gyroTpp + (isOneTap ? 15 : -10), 180, 400);
+        const gyro3x = clamp(dev.pubg.gyro3x + (isOneTap ? 10 : -8), 110, 320);
+        const dpiCode = getExactDpi(dev, isOneTap, true);
+
         output =
-          'Oyun: PUBG Mobile\n' +
-          'Cihaz: ' + rawModel + '\n' +
-          'Rejim: ' + style + '\n\n' +
-          'Kamera (TPP): ' + (rangeVal(seed + 11, 95, 145) + (boost ? 8 : 0)) + '%\n' +
-          'ADS (TPP): ' + (rangeVal(seed + 12, 90, 140) + (boost ? 8 : 0)) + '%\n' +
-          '3x Dürbün: ' + rangeVal(seed + 13, 35, 70) + '%\n' +
-          '6x Dürbün: ' + rangeVal(seed + 14, 18, 42) + '%\n' +
-          'Gyroscope (TPP): ' + rangeVal(seed + 15, 220, 380) + '%\n' +
-          'Gyroscope (3x): ' + rangeVal(seed + 16, 140, 260) + '%';
+          Oyun: PUBG Mobile\n +
+          Cihaz: ${rawModel} (${dev.brand} • ${dev.categoryLabel})\n +
+          Rejim: ${isOneTap ? 'One-Tap / Headshot' : 'Normal / Balanslı Oyun'}\n +
+          DPI Kodu: ${dpiCode}\n\n +
+          Kamera Həssaslığı (TPP Dürbünsüz): ${camTpp}%\n +
+          ADS Həssaslığı (TPP Dürbünsüz): ${adsTpp}%\n +
+          3x Dürbün (ADS): ${s3x}%\n +
+          6x Dürbün (ADS): ${s6x}%\n +
+          Gyroscope (TPP Dürbünsüz): ${gyroTpp}%\n +
+          Gyroscope (3x Dürbün): ${gyro3x}%;
       }
 
       box.style.display = 'block';
