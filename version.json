@@ -1,14 +1,14 @@
 {
   "freefire": {
-    "version": "1.108.1",
+    "version": "1.132.1",
     "lastUpdated": "2026-11-29",
-    "patchOffset": 0,
-    "updateCount": 1
+    "patchOffset": 2,
+    "updateCount": 2
   },
   "pubg": {
-    "version": "3.6.0",
+    "version": "4.7.0",
     "lastUpdated": "2026-11-29",
-    "patchOffset": 0,
-    "updateCount": 1
+    "patchOffset": 1,
+    "updateCount": 2
   }
 }
